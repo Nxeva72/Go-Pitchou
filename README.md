@@ -1,2 +1,2 @@
-# web-group-project
-A collaborative repository for a web group project.
+# Go Pitchou
+Projet Dev Web
