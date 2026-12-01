@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recherche d’événements | Go Pitchou!</title>
+  <link rel="stylesheet" href="recherche-evenements.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="7"></circle>
+      <path d="m16 16 5 5"></path>
+    </symbol>
+    <symbol id="icon-location" viewBox="0 0 24 24">
+      <path d="M18 10c0 4-6 10-6 10S6 14 6 10a6 6 0 1 1 12 0Z"></path>
+      <circle cx="12" cy="10" r="1.5"></circle>
+    </symbol>
+    <symbol id="icon-profile" viewBox="0 0 24 24">
+      <circle cx="12" cy="7" r="4"></circle>
+      <path d="M4 21a8 8 0 0 1 16 0"></path>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M12 20S3.5 14.5 3.5 8.5a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2C20.5 14.5 12 20 12 20Z"></path>
+    </symbol>
+    <symbol id="icon-football" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21.5"></circle>
+      <path d="m24 14 9 6.5-3.5 10.6h-11L15 20.5Z M24 14V2.5 M33 20.5l11-3.6 M29.5 31.1l7 9.7 M18.5 31.1l-7 9.7 M15 20.5 4 16.9"></path>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="page-width">
+      <div class="header-top">
+        <div class="brand">
+          <img src="assets/go-pitchou-logo.png" alt="" width="48" height="48">
+          <span>go pitchou!</span>
+        </div>
+
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="#resultats">Catalogue</a>
+          <button class="button" type="button" disabled>Ajouter une activité</button>
+          <button class="icon-button" type="button" aria-label="Mon profil" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="search-bar" role="search" aria-label="Recherche d’événements">
+        <div class="search-field">
+          <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+          <label class="sr-only" for="mot-cle">Mot-clé</label>
+          <input id="mot-cle" type="search" value="foot" readonly>
+        </div>
+
+        <div class="search-field">
+          <svg class="icon" aria-hidden="true"><use href="#icon-location"></use></svg>
+          <label class="sr-only" for="lieu">Lieu</label>
+          <input id="lieu" type="text" value="Hauts-de-Seine (92)" readonly>
+        </div>
+
+        <button class="button" type="button" disabled>Rechercher</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-width results" id="resultats">
+    <div class="results-header">
+      <h1>4 résultats pour «&nbsp;foot&nbsp;»</h1>
+      <div class="sort">
+        <label for="tri">Trier par</label>
+        <select id="tri" disabled>
+          <option>Date la plus proche</option>
+        </select>
+      </div>
+    </div>
+
+    <ul class="event-grid">
+      <li>
+        <article class="event-card">
+          <div class="event-visual event-visual--green">
+            <div class="event-date"><span>Oct</span><strong>21</strong></div>
+            <svg class="icon event-icon" aria-hidden="true"><use href="#icon-football"></use></svg>
+            <button class="icon-button favorite" type="button" aria-label="Ajouter Foot à 5 entre voisins aux favoris" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+            </button>
+          </div>
+          <div class="event-content">
+            <h2><a class="event-card-link" href="detail-evenement.html?id=foot-entre-voisins"><mark>Foot</mark> à 5 entre voisins</a></h2>
+            <p class="event-details">Mer. 21 oct. · <time datetime="19:30">19:30</time> · Villeneuve-la-Garenne</p>
+            <div class="event-actions">
+              <p>Complet</p>
+              <button class="button button--waiting" type="button" disabled>Liste d’attente</button>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="event-card">
+          <div class="event-visual event-visual--lime">
+            <div class="event-date"><span>Oct</span><strong>22</strong></div>
+            <svg class="icon event-icon" aria-hidden="true"><use href="#icon-football"></use></svg>
+            <button class="icon-button favorite" type="button" aria-label="Ajouter Initiation foot en marchant aux favoris" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+            </button>
+          </div>
+          <div class="event-content">
+            <h2><a class="event-card-link" href="detail-evenement.html?id=foot-en-marchant">Initiation <mark>foot</mark> en marchant</a></h2>
+            <p class="event-details">Jeu. 22 oct. · <time datetime="10:00">10:00</time> · Gennevilliers</p>
+            <div class="event-actions">
+              <p>10 places restantes</p>
+              <button class="button" type="button" disabled>S’inscrire</button>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="event-card">
+          <div class="event-visual event-visual--sand">
+            <div class="event-date"><span>Oct</span><strong>25</strong></div>
+            <svg class="icon event-icon" aria-hidden="true"><use href="#icon-football"></use></svg>
+            <button class="icon-button favorite" type="button" aria-label="Ajouter Footing du dimanche matin aux favoris" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+            </button>
+          </div>
+          <div class="event-content">
+            <h2><a class="event-card-link" href="detail-evenement.html?id=footing-du-dimanche"><mark>Foot</mark>ing du dimanche matin</a></h2>
+            <p class="event-details">Dim. 25 oct. · <time datetime="09:00">09:00</time> · Parc des Chanteraines</p>
+            <div class="event-actions">
+              <p>12 places restantes</p>
+              <button class="button" type="button" disabled>S’inscrire</button>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="event-card">
+          <div class="event-visual event-visual--peach">
+            <div class="event-date"><span>Oct</span><strong>31</strong></div>
+            <svg class="icon event-icon" aria-hidden="true"><use href="#icon-football"></use></svg>
+            <button class="icon-button favorite" type="button" aria-label="Ajouter Tournoi de foot 5 vs 5 aux favoris" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+            </button>
+          </div>
+          <div class="event-content">
+            <h2><a class="event-card-link" href="detail-evenement.html?id=tournoi-foot">Tournoi de <mark>foot</mark> 5 vs 5</a></h2>
+            <p class="event-details">Sam. 31 oct. · <time datetime="14:00">14:00</time> · Asnières-sur-Seine</p>
+            <div class="event-actions">
+              <p>8 places restantes</p>
+              <button class="button" type="button" disabled>S’inscrire</button>
+            </div>
+          </div>
+        </article>
+      </li>
+    </ul>
+
+    <aside class="suggestion" aria-labelledby="titre-suggestion">
+      <div>
+        <h2 id="titre-suggestion">Tu n'as pas trouvé ton bonheur ?</h2>
+        <p>Crée ton activité ! D'autres la cherchent peut-être aussi.</p>
+      </div>
+      <button class="button button--green" type="button" disabled>Proposer une activité</button>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-content">
+      <span class="brand">go pitchou!</span>
+      <ul class="footer-links">
+        <li><a aria-disabled="true">FAQ</a></li>
+        <li><a href="mailto:contact@gopitchou.com">Contact</a></li>
+        <li><a aria-disabled="true">CGU</a></li>
+        <li><a aria-disabled="true">Mentions légales</a></li>
+      </ul>
+      <a href="mailto:contact@gopitchou.com">contact@gopitchou.com</a>
+    </div>
+  </footer>
+</body>
+</html>
