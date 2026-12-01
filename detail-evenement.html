@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Détails de l’événement | Go Pitchou!</title>
+  <link rel="stylesheet" href="recherche-evenements.css">
+  <link rel="stylesheet" href="detail-evenement.css">
+  <script src="detail-evenement.js" defer></script>
+</head>
+<body class="detail-page">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-profile" viewBox="0 0 24 24">
+      <circle cx="12" cy="7" r="4"></circle>
+      <path d="M4 21a8 8 0 0 1 16 0"></path>
+    </symbol>
+    <symbol id="icon-football" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21.5"></circle>
+      <path d="m24 14 9 6.5-3.5 10.6h-11L15 20.5Z M24 14V2.5 M33 20.5l11-3.6 M29.5 31.1l7 9.7 M18.5 31.1l-7 9.7 M15 20.5 4 16.9"></path>
+    </symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24">
+      <path d="m10 5-7 7 7 7M3 12h18"></path>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+      <path d="M7 3v4m10-4v4M3 10h18"></path>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 7v5l3 2"></path>
+    </symbol>
+    <symbol id="icon-location" viewBox="0 0 24 24">
+      <path d="M18 10c0 4-6 10-6 10S6 14 6 10a6 6 0 1 1 12 0Z"></path>
+      <circle cx="12" cy="10" r="1.5"></circle>
+    </symbol>
+    <symbol id="icon-price" viewBox="0 0 24 24">
+      <path d="M20 3h-7L3 13a2 2 0 0 0 0 3l5 5a2 2 0 0 0 3 0L21 11V4a1 1 0 0 0-1-1Z"></path>
+      <circle cx="16.5" cy="7.5" r="1"></circle>
+    </symbol>
+    <symbol id="icon-group" viewBox="0 0 24 24">
+      <circle cx="9" cy="7.5" r="3"></circle>
+      <path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 5.5m2 3a5 5 0 0 1 3 4.5v2"></path>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="m12 2.5 2.9 5.9 6.5 1-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-1Z"></path>
+    </symbol>
+  </svg>
+
+  <header class="site-header detail-header">
+    <div class="page-width header-top">
+      <a class="brand" href="recherche-evenements.html">
+        <img src="assets/go-pitchou-logo.png" alt="" width="48" height="48">
+        <span>go pitchou!</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="recherche-evenements.html#resultats">Catalogue</a>
+        <button class="button" type="button" disabled>Ajouter une activité</button>
+        <button class="icon-button" type="button" aria-label="Mon profil" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width detail-main">
+    <a class="back-link" href="recherche-evenements.html#resultats">
+      <svg class="icon" aria-hidden="true"><use href="#icon-back"></use></svg>
+      Retour aux résultats
+    </a>
+
+    <noscript>
+      <p class="detail-panel">Activez JavaScript pour afficher les détails de l’événement.</p>
+    </noscript>
+
+    <section class="detail-panel" id="event-not-found" hidden>
+      <h1>Événement introuvable</h1>
+      <p>Choisissez un événement dans le catalogue pour consulter ses détails.</p>
+    </section>
+
+    <article id="event-detail" aria-labelledby="event-title" hidden>
+      <header class="detail-hero">
+        <div class="detail-heading">
+          <h1 id="event-title"></h1>
+          <p>Organisé par <strong id="event-organizer"></strong></p>
+        </div>
+        <div class="detail-hero-visual" id="event-visual" aria-hidden="true">
+          <svg class="icon event-icon"><use href="#icon-football"></use></svg>
+        </div>
+      </header>
+
+      <div class="detail-grid">
+        <section class="detail-panel detail-info" aria-labelledby="info-title">
+          <h2 id="info-title">Informations pratiques</h2>
+          <dl class="detail-facts">
+            <div class="detail-fact">
+              <dt><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> Date</dt>
+              <dd><time id="event-date"></time></dd>
+            </div>
+            <div class="detail-fact">
+              <dt><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Heure</dt>
+              <dd><time id="event-time"></time></dd>
+            </div>
+            <div class="detail-fact">
+              <dt><svg class="icon" aria-hidden="true"><use href="#icon-location"></use></svg> Adresse</dt>
+              <dd><span id="event-address"></span><br><span id="event-city"></span></dd>
+            </div>
+            <div class="detail-fact">
+              <dt><svg class="icon" aria-hidden="true"><use href="#icon-price"></use></svg> Tarif</dt>
+              <dd><span class="price-badge">Gratuit</span></dd>
+            </div>
+            <div class="detail-fact">
+              <dt><svg class="icon" aria-hidden="true"><use href="#icon-group"></use></svg> Places restantes</dt>
+              <dd id="event-places"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="detail-story">
+          <section class="detail-panel" aria-labelledby="description-title">
+            <h2 id="description-title">À propos de l’événement</h2>
+            <p class="detail-description" id="event-description"></p>
+          </section>
+
+          <form class="detail-panel" id="rating-form" autocomplete="off">
+            <fieldset class="rating">
+              <legend>Noter cet événement</legend>
+              <div class="rating-stars">
+                <label class="rating-star">
+                  <input class="sr-only" type="radio" name="event-rating" value="1">
+                  <span class="sr-only">1 étoile sur 5</span>
+                  <span class="rating-star-shape" aria-hidden="true">
+                    <svg class="icon"><use href="#icon-star"></use></svg>
+                  </span>
+                </label>
+                <label class="rating-star">
+                  <input class="sr-only" type="radio" name="event-rating" value="2">
+                  <span class="sr-only">2 étoiles sur 5</span>
+                  <span class="rating-star-shape" aria-hidden="true">
+                    <svg class="icon"><use href="#icon-star"></use></svg>
+                  </span>
+                </label>
+                <label class="rating-star">
+                  <input class="sr-only" type="radio" name="event-rating" value="3">
+                  <span class="sr-only">3 étoiles sur 5</span>
+                  <span class="rating-star-shape" aria-hidden="true">
+                    <svg class="icon"><use href="#icon-star"></use></svg>
+                  </span>
+                </label>
+                <label class="rating-star">
+                  <input class="sr-only" type="radio" name="event-rating" value="4">
+                  <span class="sr-only">4 étoiles sur 5</span>
+                  <span class="rating-star-shape" aria-hidden="true">
+                    <svg class="icon"><use href="#icon-star"></use></svg>
+                  </span>
+                </label>
+                <label class="rating-star">
+                  <input class="sr-only" type="radio" name="event-rating" value="5">
+                  <span class="sr-only">5 étoiles sur 5</span>
+                  <span class="rating-star-shape" aria-hidden="true">
+                    <svg class="icon"><use href="#icon-star"></use></svg>
+                  </span>
+                </label>
+              </div>
+              <button class="button rating-submit" type="submit" disabled>Confirmer la note</button>
+              <p class="rating-status" id="rating-status" role="status">Choisissez une note de 1 à 5 étoiles.</p>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-content">
+      <span class="brand">go pitchou!</span>
+      <ul class="footer-links">
+        <li><a aria-disabled="true">FAQ</a></li>
+        <li><a href="mailto:contact@gopitchou.com">Contact</a></li>
+        <li><a aria-disabled="true">CGU</a></li>
+        <li><a aria-disabled="true">Mentions légales</a></li>
+      </ul>
+      <a href="mailto:contact@gopitchou.com">contact@gopitchou.com</a>
+    </div>
+  </footer>
+</body>
+</html>
