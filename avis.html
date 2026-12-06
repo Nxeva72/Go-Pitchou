@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avis et notes | Go Pitchou!</title>
+  <link rel="stylesheet" href="recherche-evenements.css">
+  <link rel="stylesheet" href="app-layout.css?v=9">
+  <link rel="stylesheet" href="avis.css?v=9">
+  <script src="data/evenements.js?v=9" defer></script>
+  <script src="data/avis.js?v=9" defer></script>
+  <script src="reviews.js?v=9" defer></script>
+  <script src="dropdown.js?v=9" defer></script>
+  <script src="dom.js?v=9" defer></script>
+  <script src="photos.js?v=9" defer></script>
+  <script src="lightbox.js?v=9" defer></script>
+  <script src="avis-forms.js?v=9" defer></script>
+  <script src="avis.js?v=9" defer></script>
+</head>
+<body class="app-page">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-profile" viewBox="0 0 24 24">
+      <circle cx="12" cy="7" r="4"></circle>
+      <path d="M4 21a8 8 0 0 1 16 0"></path>
+    </symbol>
+    <symbol id="icon-football" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21.5"></circle>
+      <path d="m24 14 9 6.5-3.5 10.6h-11L15 20.5Z M24 14V2.5 M33 20.5l11-3.6 M29.5 31.1l7 9.7 M18.5 31.1l-7 9.7 M15 20.5 4 16.9"></path>
+    </symbol>
+    <symbol id="icon-shoe" viewBox="0 0 48 48">
+      <path d="M5 33V14h8l3 7c3 0 6 1 9 3l12 3c4 1 6 3 6 6v0H5Z"></path>
+      <path d="M5 33v4h38v-4 M15 21l3-3 M20 24l3-3"></path>
+    </symbol>
+    <symbol id="icon-cutlery" viewBox="0 0 48 48">
+      <path d="M12 5v11a5 5 0 0 0 10 0V5 M17 5v38 M35 43V5c-5 2-8 8-8 17h8"></path>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M12 20S3.5 14.5 3.5 8.5a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2C20.5 14.5 12 20 12 20Z"></path>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"></path>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="m12 2.5 2.9 5.9 6.5 1-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-1Z"></path>
+    </symbol>
+  </svg>
+
+  <header class="site-header compact-header">
+    <div class="page-width header-top">
+      <a class="brand" href="recherche-evenements.html">
+        <img src="assets/go-pitchou-logo.png" alt="" width="48" height="48">
+        <span>go pitchou!</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="recherche-evenements.html#resultats">Catalogue</a>
+        <a href="avis.html" aria-current="page">Avis</a>
+        <a href="carte.html">Carte</a>
+        <button class="button" type="button" disabled>Ajouter une activité</button>
+        <div class="sort user-switch">
+          <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>
+          <label class="sr-only" for="user-select">Se connecter en tant que</label>
+          <select id="user-select" title="Se connecter en tant que"></select>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width app-main">
+    <div class="page-head">
+      <h1>Avis et notes</h1>
+    </div>
+
+    <section class="panel event-picker" aria-labelledby="event-picker-title">
+      <h2 id="event-picker-title">Choisir un événement</h2>
+      <ul class="event-tabs" id="event-tabs"></ul>
+    </section>
+
+    <section class="event-hero" id="event-hero" aria-label="Événement choisi"></section>
+
+    <section class="panel gallery" id="gallery" aria-labelledby="gallery-title" hidden>
+      <h2 id="gallery-title">Photos de l’événement</h2>
+      <ul class="gallery-grid" id="gallery-list"></ul>
+    </section>
+
+    <div class="reviews-layout">
+      <div class="reviews-col">
+        <section class="panel" aria-labelledby="reviews-title">
+          <div class="section-head">
+            <h2 id="reviews-title">Avis des participants</h2>
+            <div class="sort">
+              <label for="sort-select">Trier par</label>
+              <select id="sort-select"></select>
+            </div>
+          </div>
+          <ul class="review-list" id="event-reviews"></ul>
+        </section>
+
+        <form class="panel" id="event-form" autocomplete="off">
+          <fieldset class="review-fieldset">
+            <legend>Donner mon avis</legend>
+            <div class="stars"></div>
+            <label class="field-label" for="event-comment">Commentaire (facultatif)</label>
+            <textarea id="event-comment" name="comment" rows="3" maxlength="300"></textarea>
+            <div class="photo-field">
+              <span class="field-label">Photos (facultatif, 3 maximum)</span>
+              <input class="sr-only" type="file" id="event-photos" accept="image/*" multiple>
+              <label class="button button--light photo-add" for="event-photos">Ajouter des photos</label>
+              <ul class="photo-previews" id="photo-previews"></ul>
+            </div>
+            <button class="button" type="submit">Publier mon avis</button>
+            <p class="form-status" id="event-status" role="status"></p>
+          </fieldset>
+        </form>
+      </div>
+
+      <div class="reviews-col">
+        <section class="panel" aria-labelledby="participants-title">
+          <h2 id="participants-title">Participants</h2>
+          <ul class="participant-list" id="participant-list"></ul>
+        </section>
+
+        <form class="panel" id="member-form" autocomplete="off">
+          <fieldset class="review-fieldset">
+            <legend>Noter un participant</legend>
+            <div class="sort">
+              <label for="member-select">Participant</label>
+              <select id="member-select" name="target"></select>
+            </div>
+            <div class="stars"></div>
+            <label class="field-label" for="member-comment">Commentaire (facultatif)</label>
+            <textarea id="member-comment" name="comment" rows="3" maxlength="300"></textarea>
+            <button class="button" type="submit">Publier ma note</button>
+            <p class="form-status" id="member-status" role="status"></p>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-content">
+      <span class="brand">go pitchou!</span>
+      <ul class="footer-links">
+        <li><a aria-disabled="true">FAQ</a></li>
+        <li><a href="mailto:contact@gopitchou.com">Contact</a></li>
+        <li><a aria-disabled="true">CGU</a></li>
+        <li><a aria-disabled="true">Mentions légales</a></li>
+      </ul>
+      <a href="mailto:contact@gopitchou.com">contact@gopitchou.com</a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo en grand">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Photo précédente">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-image" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Photo suivante">›</button>
+  </dialog>
+</body>
+</html>
