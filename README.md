@@ -9,8 +9,8 @@ Cette branche est consacrée au développement des pages de recherche et de cons
 
 ## Technologies utilisées
 
-- HTML5
-- CSS3
+- HTML
+- CSS
 - JavaScript
 
 ## Structure des fichiers
