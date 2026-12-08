@@ -1,0 +1,174 @@
+/* Styles communs aux pages Avis et Carte : à charger après recherche-evenements.css et avant le CSS de la page.
+   Reprend ses variables (--paper, --green, --card-radius…). */
+
+.app-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.compact-header {
+  padding-block: 1rem;
+  border-radius: 0 0 1.75rem 1.75rem;
+}
+
+.compact-header .brand {
+  text-decoration: none;
+}
+
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.3em;
+}
+
+.app-main {
+  width: min(90%, 70rem);
+  flex: 1;
+  padding-block: 1.75rem 4rem;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-head h1 {
+  font-family: var(--display-font);
+  font-size: clamp(1.625rem, 3vw, 2.125rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.panel {
+  padding: clamp(1.125rem, 3vw, 1.75rem);
+  border-radius: var(--card-radius);
+  background: var(--paper);
+}
+
+.panel h2 {
+  padding: 0;
+  font-family: var(--display-font);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+@media (max-width: 36rem) {
+  .app-main {
+    padding-block: 1.25rem 3rem;
+  }
+}
+
+/* Menus déroulants arrondis (voir outils-interface.js). Le <select> d'origine reste caché. */
+.dropdown-source,
+.sort .dropdown-source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.5rem 2.25rem 0.5rem 1.25rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%233b2e26' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    right 0.75rem center / 0.875rem no-repeat;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dropdown-button:focus-visible,
+.dropdown-option:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* La position du menu (left/right, z-index) est réglée dans le CSS de chaque page. */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  min-width: 100%;
+  max-height: 16rem;
+  padding: 0.375rem;
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: 1.25rem;
+  background: var(--paper);
+  box-shadow: 0 0.85rem 1.6rem rgb(59 46 38 / 18%);
+}
+
+.dropdown-menu[hidden] {
+  display: none;
+}
+
+.dropdown-option {
+  padding: 0.625rem 1rem;
+  border-radius: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dropdown-option:hover,
+.dropdown-option:focus {
+  background: var(--lime);
+  outline: none;
+}
+
+.dropdown-option[aria-selected="true"] {
+  background: var(--green);
+  font-weight: 600;
+}
+
+/* Messages de confirmation ou d'erreur (Avis, installation, test de la base) */
+.flash {
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+
+.flash--erreur {
+  background: var(--peach);
+}
+
+.flash--succes {
+  background: var(--lime);
+}
+
+/* Menu « Changer de compte » (en-tête) */
+.selecteur-compte select {
+  min-height: 3rem;
+  padding: 0 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  font-weight: 600;
+}
+
+.message-vide {
+  padding: 2rem;
+  border-radius: var(--card-radius);
+  background: var(--paper);
+  font-weight: 600;
+}
