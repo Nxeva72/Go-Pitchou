@@ -8,7 +8,6 @@
 session_start();
 
 require_once __DIR__ . '/app/Controllers/AccueilController.php';
-require_once __DIR__ . '/app/Controllers/ConnexionController.php';
 
 $action = $_GET['action'] ?? 'accueil';
 
@@ -18,18 +17,14 @@ switch ($action) {
         $controleur->afficher();
         break;
 
-    case 'connexion':
-        $controleur = new ConnexionController();
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $controleur->traiterConnexion();
-        } else {
-            $controleur->afficher();
-        }
+    case 'changer-compte': // menu de test : changer de compte sans mot de passe (ordinateur local seulement)
+        require_once __DIR__ . '/app/Controllers/CompteController.php';
+        (new CompteController())->changer();
         break;
 
-    case 'compte':
-        $controleur = new ConnexionController();
-        $controleur->afficherCompte();
+    case 'tester': // contrôle de la base, ordinateur local seulement
+        require_once __DIR__ . '/app/Controllers/TesterController.php';
+        (new TesterController())->afficher();
         break;
 
     default:
