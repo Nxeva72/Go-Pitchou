@@ -27,6 +27,16 @@ switch ($action) {
         (new TesterController())->afficher();
         break;
 
+    case 'avis':
+        require_once __DIR__ . '/app/Controllers/AvisController.php';
+        $controleur = new AvisController();
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $controleur->traiter();
+        } else {
+            $controleur->afficher();
+        }
+        break;
+
     default:
         http_response_code(404);
         echo 'Page introuvable';
