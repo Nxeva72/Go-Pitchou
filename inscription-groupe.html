@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscription Entreprise & Groupe | Go Pitchou!</title>
+  <link rel="stylesheet" href="inscription.css">
+  <link rel="stylesheet" href="inscription-groupe.css">
+  <link rel="stylesheet" href="recherche-evenements.css">
+  <script src="inscription-groupe.js" defer></script>
+</head>
+<body class="auth-page">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-profile" viewBox="0 0 24 24">
+      <circle cx="12" cy="7" r="4"></circle>
+      <path d="M4 21a8 8 0 0 1 16 0"></path>
+    </symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24">
+      <path d="m10 5-7 7 7 7M3 12h18"></path>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </symbol>
+    <symbol id="icon-eye-off" viewBox="0 0 24 24">
+      <path d="M17.9 17.9A10.9 10.9 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A10.4 10.4 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2M3 3l18 18"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 5 5L20 7"></path>
+    </symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24">
+      <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+      <path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"></path>
+    </symbol>
+    <symbol id="icon-group" viewBox="0 0 24 24">
+      <circle cx="9" cy="7.5" r="3"></circle>
+      <path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 5.5m2 3a5 5 0 0 1 3 4.5v2"></path>
+    </symbol>
+  </svg>
+
+  <header class="site-header auth-header">
+    <div class="page-width header-top">
+      <a class="brand" href="recherche-evenements.html">
+        <img src="logo.png" alt="" width="48" height="48">
+        <span>go pitchou!</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="recherche-evenements.html#resultats">Catalogue</a>
+        <a href="inscription.html">Compte individuel</a>
+        <button class="icon-button" type="button" aria-label="Mon profil" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width auth-main">
+    <a class="back-link" href="recherche-evenements.html#resultats">
+      <svg class="icon" aria-hidden="true"><use href="#icon-back"></use></svg>
+      Retour au catalogue
+    </a>
+
+    <noscript>
+      <p class="auth-panel">Activez JavaScript pour valider et envoyer le formulaire d’inscription.</p>
+    </noscript>
+
+    <div class="auth-layout">
+      <aside class="auth-intro auth-intro--group" aria-labelledby="auth-intro-title">
+        <span class="auth-badge">Espace Entreprises, Clubs &amp; Groupes</span>
+        <h1 id="auth-intro-title">Organisez et réservez pour toute votre équipe</h1>
+        <p>Un compte dédié aux entreprises, associations, BDE et groupes d’amis pour gérer vos événements collectifs au même endroit.</p>
+
+        <ul class="auth-perks">
+          <li>
+            <span class="perk-icon" aria-hidden="true">
+              <svg class="icon"><use href="#icon-group"></use></svg>
+            </span>
+            <span>Réservation groupée de créneaux et tournois</span>
+          </li>
+          <li>
+            <span class="perk-icon" aria-hidden="true">
+              <svg class="icon"><use href="#icon-building"></use></svg>
+            </span>
+            <span>Création d’activités d’équipe (team building, inter-entreprises)</span>
+          </li>
+          <li>
+            <span class="perk-icon" aria-hidden="true">
+              <svg class="icon"><use href="#icon-check"></use></svg>
+            </span>
+            <span>Gestion centralisée des participants et des places</span>
+          </li>
+        </ul>
+      </aside>
+
+      <section class="auth-panel" aria-labelledby="form-title">
+        <h2 id="form-title">Créer un compte de groupe / entreprise</h2>
+        <p class="auth-subtitle">Tous les champs marqués d’un astérisque (*) sont obligatoires.</p>
+
+        <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
+
+        <form class="auth-form" id="inscription-groupe-form" novalidate>
+          <!-- Choix du type de structure -->
+          <div class="form-field">
+            <label for="type-structure">Type de structure <span aria-hidden="true">*</span></label>
+            <select id="type-structure" name="type-structure" required>
+              <option value="entreprise">Entreprise / Comité d’entreprise (CSE)</option>
+              <option value="association">Association / Club sportif</option>
+              <option value="ecole">École / BDE / Université</option>
+              <option value="groupe">Groupe particulier / Collectif d’amis</option>
+            </select>
+            <p class="field-error" id="error-type-structure" aria-live="polite"></p>
+          </div>
+
+          <!-- Nom de l'organisation et SIRET (optionnel) -->
+          <div class="form-row">
+            <div class="form-field">
+              <label for="nom-structure">Nom de l’entreprise ou du groupe <span aria-hidden="true">*</span></label>
+              <input id="nom-structure" name="nom-structure" type="text" autocomplete="organization" placeholder="Ex. Collectif Foot Asnières" required>
+              <p class="field-error" id="error-nom-structure" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field" id="siret-group">
+              <label for="siret">N° SIRET <span class="field-hint">(optionnel)</span></label>
+              <input id="siret" name="siret" type="text" inputmode="numeric" maxlength="14" placeholder="14 chiffres (si entreprise)">
+              <p class="field-error" id="error-siret" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Taille estimée & Ville -->
+          <div class="form-row">
+            <div class="form-field">
+              <label for="taille-groupe">Nombre de membres estimé <span aria-hidden="true">*</span></label>
+              <select id="taille-groupe" name="taille-groupe" required>
+                <option value="5-15">5 à 15 participants</option>
+                <option value="16-50">16 à 50 participants</option>
+                <option value="51-150">51 à 150 participants</option>
+                <option value="150+">Plus de 150 participants</option>
+              </select>
+              <p class="field-error" id="error-taille-groupe" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="ville">Ville ou code postal <span aria-hidden="true">*</span></label>
+              <input id="ville" name="ville" type="text" autocomplete="address-level2" placeholder="Ex. Gennevilliers (92)" required>
+              <p class="field-error" id="error-ville" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <hr class="form-divider">
+          <p class="form-section-title">Responsable du compte</p>
+
+          <!-- Référent -->
+          <div class="form-row">
+            <div class="form-field">
+              <label for="referent-prenom">Prénom du référent <span aria-hidden="true">*</span></label>
+              <input id="referent-prenom" name="referent-prenom" type="text" autocomplete="given-name" placeholder="Ex. Lola" required>
+              <p class="field-error" id="error-referent-prenom" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="referent-nom">Nom du référent <span aria-hidden="true">*</span></label>
+              <input id="referent-nom" name="referent-nom" type="text" autocomplete="family-name" placeholder="Ex. Martin" required>
+              <p class="field-error" id="error-referent-nom" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="email">E-mail de contact <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="contact@structure.fr" required>
+              <p class="field-error" id="error-email" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="telephone">Téléphone <span aria-hidden="true">*</span></label>
+              <input id="telephone" name="telephone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required>
+              <p class="field-error" id="error-telephone" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Mot de passe -->
+          <div class="form-field">
+            <label for="password">Mot de passe <span aria-hidden="true">*</span></label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" autocomplete="new-password" placeholder="8 caractères minimum" required>
+              <button class="password-toggle" type="button" data-target="password" aria-label="Afficher le mot de passe" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-eye"></use></svg>
+              </button>
+            </div>
+            <p class="field-error" id="error-password" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="password-confirm">Confirmer le mot de passe <span aria-hidden="true">*</span></label>
+            <div class="password-field">
+              <input id="password-confirm" name="password-confirm" type="password" autocomplete="new-password" placeholder="Répétez votre mot de passe" required>
+              <button class="password-toggle" type="button" data-target="password-confirm" aria-label="Afficher la confirmation du mot de passe" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-eye"></use></svg>
+              </button>
+            </div>
+            <p class="field-error" id="error-password-confirm" aria-live="polite"></p>
+          </div>
+
+          <!-- CGU -->
+          <div class="form-checkbox">
+            <input id="cgu" name="cgu" type="checkbox" required>
+            <label for="cgu">Je certifie être habilité(e) à représenter cette structure ou ce groupe et j’accepte les <a href="#cgu-info">conditions générales d’utilisation</a>. <span aria-hidden="true">*</span></label>
+          </div>
+          <p class="field-error" id="error-cgu" aria-live="polite"></p>
+
+          <button class="button button--green auth-submit" type="submit">Créer le compte groupe</button>
+        </form>
+
+        <p class="auth-switch">
+          Vous vous inscrivez à titre individuel ? <a href="inscription.html">Créer un compte particulier</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-content">
+      <span class="brand">go pitchou!</span>
+      <ul class="footer-links">
+        <li><a aria-disabled="true">FAQ</a></li>
+        <li><a href="mailto:contact@gopitchou.com">Contact</a></li>
+        <li><a id="cgu-info" aria-disabled="true">CGU</a></li>
+        <li><a aria-disabled="true">Mentions légales</a></li>
+      </ul>
+      <a href="mailto:contact@gopitchou.com">contact@gopitchou.com</a>
+    </div>
+  </footer>
+</body>
+</html>
