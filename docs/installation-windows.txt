@@ -1,0 +1,7 @@
+Installation Windows (XAMPP) en deux clics
+
+1. Ouvre XAMPP et clique sur Start à côté de MySQL.
+2. Double-clique sur installer-windows.bat (première fois seulement : il crée la base).
+3. Le site s'ouvre dans le navigateur. Ferme la fenêtre noire pour l'arrêter.
+
+Les fois suivantes : MySQL démarré, puis double-clic sur lancer-windows.bat.
