@@ -89,3 +89,19 @@ Ouvrir ensuite http://127.0.0.1:8000.
 Compte de test : `pitchou92` (ou `pitchou92@example.com`), mot de passe `DemoPitchou2026!`.
 
 Si vous ouvrez un nouveau terminal, la variable est perdue (erreur 1045). Refaites alors l'étape 2.
+
+## Lancer rapidement avec XAMPP
+
+1. Dans XAMPP, démarrer **MySQL**.
+2. Dans phpMyAdmin (http://localhost/phpmyadmin), onglet **Importer** : importer `database/go_pitchou_demo.sql` (fichier de la branche `base-donnees`).
+3. Dans phpMyAdmin, onglet **SQL**, exécuter (en remplaçant `MON_MOT_DE_PASSE`) :
+   ```sql
+   CREATE USER IF NOT EXISTS 'pitchou_app'@'localhost' IDENTIFIED BY 'MON_MOT_DE_PASSE';
+   GRANT SELECT, INSERT ON go_pitchou_demo.utilisateurs TO 'pitchou_app'@'localhost';
+   ```
+4. Dans PowerShell, à la racine du projet :
+   ```powershell
+   $env:PITCHOU_DB_PASSWORD = "MON_MOT_DE_PASSE"
+   C:\xampp\php\php.exe -S 127.0.0.1:8000
+   ```
+5. Ouvrir http://127.0.0.1:8000/connexion.php et se connecter avec `pitchou92@example.com` / `DemoPitchou2026!`.
