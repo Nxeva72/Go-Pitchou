@@ -1,16 +1,19 @@
 # Bonnes pratiques Git – Go Pitchou!
 
-Ce document explique comment travailler à six sur le dépôt sans casser le travail des autres. À lire avant votre premier push.
+Ce document explique comment travailler à six sur le dépôt. À lire avant votre premier push.
 
 ## Les règles
 
-1. **On ne travaille jamais directement sur `main`.** On n'y fait pas de commit et on n'y pousse rien. `main` contient uniquement du code relu et validé.
-2. **Une branche par fonctionnalité.** Chaque nouvelle tâche part de la dernière version de `main` dans une branche à elle.
-3. **On ne pousse jamais une branche dans une autre.** Pour faire entrer son travail dans `main`, on ouvre une **Pull Request (PR)** sur GitHub, et un autre membre de l'équipe la relit avant de la fusionner.
-4. **Un commit = une étape cohérente,** avec un message clair (format ci-dessous).
-5. **Rien de secret dans le dépôt :** pas de mot de passe, de clé ni de fichier `.env`. Les mots de passe de base de données passent par une variable d'environnement (voir `README.md`).
-6. **Rien d'inutile non plus :** pas de fichiers de test ou de debug (`test.php`, `debug.txt`, `cookies.txt`…), ni de `.DS_Store`. Le `.gitignore` en bloque déjà une partie.
-7. **On récupère `main` avant de commencer à travailler** pour partir de la version à jour.
+1. **Une issue, une branche, une pull request (PR)** par fonctionnalité. L’issue décrit le besoin et les critères de validation.
+2. **`pre-prod` est la branche d’intégration.** Les PR de fonctionnalités, de corrections et de documentation ciblent `pre-prod`. L’équipe y teste les changements ensemble.
+3. **`main` est protégée.** Seule une PR issue de `pre-prod` dans le dépôt Go Pitchou peut servir à promouvoir la version validée. Les pushs directs, les pushs forcés et la suppression de `main` sont bloqués. Une autre personne relit et approuve la PR.
+4. **Un commit = une étape cohérente**, avec un message clair.
+5. **Gardez les secrets hors du dépôt.** Les mots de passe et les clés passent par des variables d’environnement (voir `README.md`). Vérifiez aussi que la PR ne contient pas de fichiers de débogage ou de fichiers propres à votre machine.
+
+```text
+Issue → branche de fonctionnalité → PR vers pre-prod
+pre-prod validée en équipe → PR vers main
+```
 
 ## Nommer sa branche
 
@@ -93,67 +96,57 @@ code .
 
 ---
 
-## Le cycle de travail, à chaque tâche
+## Le cycle de travail
+
+1. Ouvrez ou réutilisez l’issue de la fonctionnalité. Décrivez le résultat attendu et comment vérifier qu’il fonctionne.
+2. Créez la branche à partir de la version actuelle de `pre-prod`. Si la branche existe déjà, utilisez-la et vérifiez ses dépendances.
+3. Codez et testez, puis publiez la branche.
 
 ```bash
-# 1. Partir de la dernière version de main
-git switch main
-git pull
-
-# 2. Créer sa branche
-git switch -c feature/ma-fonctionnalite
-
-# 3. Coder, tester… puis voir ce qui a changé
+git fetch origin
+git switch -c feature/ma-fonctionnalite origin/pre-prod
 git status
-
-# 4. Choisir les fichiers à enregistrer (vérifier qu'il n'y a rien de secret ni d'inutile)
-git add app/ public/ index.php
-#    ou tout d'un coup, après avoir bien vérifié git status :
-git add .
-
-# 5. Enregistrer avec un message clair
-git commit -m "Ajout : formulaire de recherche d'activités"
-
-# 6. Envoyer la branche sur GitHub (le -u ne sert qu'au premier push de la branche)
+git add chemin/du/fichier
+git commit -m "Ajout : formulaire de recherche d’activités"
 git push -u origin feature/ma-fonctionnalite
 ```
 
-Ensuite, sur GitHub, cliquez sur **Compare & pull request**. Choisissez `main` ← `feature/ma-fonctionnalite`, puis décrivez **ce qui a été fait** et **comment le tester**. Ajoutez au moins un membre de l'équipe en **Reviewer**.
+Sur GitHub, choisissez **base** `pre-prod` et **compare** votre branche. Mettez `Refs #42` dans la description, avec le vrai numéro d’issue, le résumé des changements et les étapes de test. Laissez la PR en brouillon tant qu’elle dépend d’un autre travail ou que les tests sont en cours. Demandez ensuite une relecture. Le bouton **Merge** crée un commit de fusion qui conserve les liens entre les branches et leurs dépendances.
 
-Le relecteur teste la branche, commente si besoin, puis clique sur **Merge**. Ensuite, chacun refait un `git switch main` suivi d'un `git pull`.
+### Promouvoir la version dans main
 
-### La même chose dans VS Code, sans terminal
+Une fois les PR fusionnées dans `pre-prod`, testez ensemble les fonctionnalités, les parcours principaux et la base de données. Ouvrez ensuite une PR **base** `main` ← **compare** `pre-prod`. Indiquez les tests effectués et ajoutez `Closes #42` pour les issues effectivement livrées. GitHub traite cette fermeture automatique quand la PR cible la branche par défaut. Le contrôle **source-pre-prod** vérifie le nom et le dépôt de la branche source. Confirmez aussi ces deux informations lors de la relecture.
 
-1. En bas à gauche, cliquez sur le nom de la branche, puis **Créer une branche…**, et tapez le nom.
-2. Dans **Contrôle de code source**, cliquez sur **+** à côté des fichiers pour les ajouter.
-3. Écrivez le message en haut et cliquez sur **Valider (Commit)**.
-4. Cliquez sur **Publier la branche** (ou **Synchroniser**).
+Après la promotion, synchronisez `pre-prod` avec `main` avant le prochain cycle. Si les deux branches ont avancé, intégrez `origin/main` dans `pre-prod` par un merge coordonné avec l’équipe. Gardez `pre-prod` et `main` comme branches partagées.
+
+## Comprendre le rebase
+
+Quand `pre-prod` avance pendant votre travail, `git rebase origin/pre-prod` rejoue les commits propres à votre branche au-dessus de la nouvelle version de `pre-prod`. Votre PR se compare ainsi à l’intégration actuelle. Git recrée les commits rejoués avec de nouveaux identifiants.
+
+```text
+Avant                     Après
+A---B---C  pre-prod        A---B---C  pre-prod
+     \                            \
+      X---Y  feature               X'---Y'  feature
+```
+
+Sur votre branche de fonctionnalité personnelle, enregistrez d’abord vos changements locaux ou mettez-les de côté. Vérifiez que personne n’a ajouté de commits sur la branche distante.
+
+```bash
+git switch feature/ma-fonctionnalite
+git status
+git fetch origin
+git rebase origin/pre-prod
+```
+
+- En cas de conflit, corrigez chaque fichier, ajoutez-le avec `git add chemin/du/fichier`, puis lancez `git rebase --continue`. Utilisez `git rebase --abort` pour retrouver l’état d’avant le rebase.
+- Retestez après le rebase. Si la branche est déjà publiée, utilisez `git push --force-with-lease origin feature/ma-fonctionnalite`. Vérifiez les commits distants avant de le faire et arrêtez-vous si Git refuse. La protection du lease vérifie que la branche distante pointe encore vers le commit attendu.
+- Si plusieurs personnes travaillent sur la branche, intégrez `origin/pre-prod` avec un merge, en vous coordonnant avec l’équipe. Réservez le rebase aux branches personnelles. Les branches `pre-prod` et `main` gardent leur historique.
 
 ## Problèmes courants
 
-**J'ai codé sur `main` sans faire exprès, mais je n'ai pas encore fait de commit.**
-Créez la branche maintenant : vos modifications la suivent.
-```bash
-git switch -c feature/mon-travail
-```
+**J’ai modifié `main` sans faire de commit.** Lancez `git switch -c feature/mon-travail` pour mettre les modifications sur une nouvelle branche. Enregistrez le travail, puis intégrez `pre-prod` avant d’ouvrir la PR.
 
-**J'ai fait un commit sur `main` mais je ne l'ai pas encore poussé.**
-```bash
-git switch -c feature/mon-travail    # la branche garde le commit
-git switch main
-git reset --hard origin/main         # main revient comme sur GitHub
-git switch feature/mon-travail
-```
+**J’ai commité sur `main` en local.** Créez d’abord une branche de travail qui conserve le commit avec `git switch -c feature/mon-travail`. Publiez uniquement la branche de travail. Réalignez ensuite votre branche locale `main` sur `origin/main` après avoir vérifié que votre travail est sauvegardé.
 
-**`main` a avancé pendant que je travaillais sur ma branche.**
-```bash
-git switch main && git pull
-git switch feature/mon-travail
-git merge main          # résoudre les conflits s'il y en a, puis commit
-```
-
-**Conflit lors d'un merge.**
-VS Code surligne les zones `<<<<<<<` / `>>>>>>>`. Choisissez la bonne version (ou gardez les deux), enregistrez, puis lancez `git add` et `git commit`. En cas de doute, demandez à la personne qui a écrit l'autre partie.
-
-**J'ai poussé un mot de passe par erreur.**
-Prévenez l'équipe tout de suite et **changez ce mot de passe**. Le supprimer dans un nouveau commit ne suffit pas : il reste visible dans l'historique.
+**J’ai poussé un secret.** Prévenez l’équipe et révoquez ou remplacez le secret immédiatement. Une suppression dans un nouveau commit laisse l’ancienne valeur dans l’historique.

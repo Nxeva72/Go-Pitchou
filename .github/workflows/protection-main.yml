@@ -1,0 +1,24 @@
+name: Protection de main
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions: {}
+
+jobs:
+  source:
+    name: source-pre-prod
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier la branche et le dépôt source
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_BRANCH" != pre-prod ] || [ "$HEAD_REPOSITORY" != "$BASE_REPOSITORY" ]; then
+            echo "::error::Seule la branche pre-prod de Go Pitchou peut être fusionnée dans main."
+            exit 1
+          fi
