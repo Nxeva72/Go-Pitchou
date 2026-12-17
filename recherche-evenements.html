@@ -4,22 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Recherche d’événements | Go Pitchou!</title>
+  <link rel="icon" type="image/png" href="logo.png">
   <link rel="stylesheet" href="recherche-evenements.css">
 </head>
 <body>
-  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="icon-search" viewBox="0 0 24 24">
-      <circle cx="10.5" cy="10.5" r="7"></circle>
-      <path d="m16 16 5 5"></path>
-    </symbol>
-    <symbol id="icon-location" viewBox="0 0 24 24">
-      <path d="M18 10c0 4-6 10-6 10S6 14 6 10a6 6 0 1 1 12 0Z"></path>
-      <circle cx="12" cy="10" r="1.5"></circle>
-    </symbol>
-    <symbol id="icon-profile" viewBox="0 0 24 24">
-      <circle cx="12" cy="7" r="4"></circle>
-      <path d="M4 21a8 8 0 0 1 16 0"></path>
-    </symbol>
+  <svg class="icon-library" aria-hidden="true">
     <symbol id="icon-heart" viewBox="0 0 24 24">
       <path d="M12 20S3.5 14.5 3.5 8.5a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2C20.5 14.5 12 20 12 20Z"></path>
     </symbol>
@@ -34,7 +23,7 @@
       <div class="header-top">
         <div class="brand">
           <img src="logo.png" alt="" width="48" height="48">
-          <span>go pitchou!</span>
+          go pitchou!
         </div>
 
         <nav class="site-nav" aria-label="Navigation principale">
@@ -42,7 +31,10 @@
           <button class="button" type="button" disabled>Ajouter une activité</button>
           <details class="account-menu">
             <summary class="icon-button" aria-label="Menu du compte">
-              <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="7" r="4"></circle>
+                <path d="M4 21a8 8 0 0 1 16 0"></path>
+              </svg>
             </summary>
             <div class="account-menu-links">
               <a href="inscription.html#form-title">Créer un compte</a>
@@ -54,15 +46,19 @@
 
       <div class="search-bar" role="search" aria-label="Recherche d’événements">
         <div class="search-field">
-          <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
-          <label class="sr-only" for="mot-cle">Mot-clé</label>
-          <input id="mot-cle" type="search" value="foot" readonly>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="7"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+          <input id="mot-cle" type="search" value="foot" aria-label="Mot-clé" readonly>
         </div>
 
         <div class="search-field">
-          <svg class="icon" aria-hidden="true"><use href="#icon-location"></use></svg>
-          <label class="sr-only" for="lieu">Lieu</label>
-          <input id="lieu" type="text" value="Hauts-de-Seine (92)" readonly>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 10c0 4-6 10-6 10S6 14 6 10a6 6 0 1 1 12 0Z"></path>
+            <circle cx="12" cy="10" r="1.5"></circle>
+          </svg>
+          <input id="lieu" type="text" value="Hauts-de-Seine (92)" aria-label="Lieu" readonly>
         </div>
 
         <button class="button" type="button" disabled>Rechercher</button>
@@ -85,7 +81,7 @@
       <li>
         <article class="event-card">
           <div class="event-visual event-visual--green">
-            <div class="event-date"><span>Oct</span><strong>21</strong></div>
+            <div class="event-date">Oct<strong>21</strong></div>
             <svg class="icon event-icon" aria-hidden="true"><use href="#icon-football"></use></svg>
             <button class="icon-button favorite" type="button" aria-label="Ajouter Foot à 5 entre voisins aux favoris" disabled>
               <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
@@ -105,7 +101,7 @@
       <li>
         <article class="event-card">
           <div class="event-visual event-visual--lime">
-            <div class="event-date"><span>Oct</span><strong>22</strong></div>
+            <div class="event-date">Oct<strong>22</strong></div>
             <svg class="icon event-icon" aria-hidden="true"><use href="#icon-football"></use></svg>
             <button class="icon-button favorite" type="button" aria-label="Ajouter Initiation foot en marchant aux favoris" disabled>
               <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
@@ -125,7 +121,7 @@
       <li>
         <article class="event-card">
           <div class="event-visual event-visual--sand">
-            <div class="event-date"><span>Oct</span><strong>25</strong></div>
+            <div class="event-date">Oct<strong>25</strong></div>
             <svg class="icon event-icon" aria-hidden="true"><use href="#icon-football"></use></svg>
             <button class="icon-button favorite" type="button" aria-label="Ajouter Footing du dimanche matin aux favoris" disabled>
               <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
@@ -145,7 +141,7 @@
       <li>
         <article class="event-card">
           <div class="event-visual event-visual--peach">
-            <div class="event-date"><span>Oct</span><strong>31</strong></div>
+            <div class="event-date">Oct<strong>31</strong></div>
             <svg class="icon event-icon" aria-hidden="true"><use href="#icon-football"></use></svg>
             <button class="icon-button favorite" type="button" aria-label="Ajouter Tournoi de foot 5 vs 5 aux favoris" disabled>
               <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
