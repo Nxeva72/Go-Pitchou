@@ -22,6 +22,11 @@ switch ($action) {
         (new CompteController())->changer();
         break;
 
+    case 'messages': // page de la messagerie de groupe
+        require_once __DIR__ . '/app/Controllers/MessageController.php'; // charge le contrôleur
+        (new MessageController())->afficher(); // affiche la page
+        break; // fin de ce cas
+
     case 'tester': // contrôle de la base, ordinateur local seulement
         require_once __DIR__ . '/app/Controllers/TesterController.php';
         (new TesterController())->afficher();

@@ -35,6 +35,8 @@ function afficherDebutPage(string $titre, string $pageCourante, array $feuillesS
 
       <nav class="site-nav" aria-label="Navigation principale">
         <a href="index.php#resultats">Catalogue</a>
+        <?= $lien('Messages', 'index.php?action=messages', 'messages') /* lien vers la messagerie */ ?>
+
         <?= $lien('Avis', 'index.php?action=avis', 'avis') ?>
 
         <?= $lien('Carte', 'index.php?action=carte', 'carte') ?>
