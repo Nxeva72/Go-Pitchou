@@ -482,7 +482,7 @@ progress::-moz-progress-bar {
     font-size: .88rem;
 }
 
-.inscription button {
+.inscription .lien {
     font-weight: 700;
 }
 

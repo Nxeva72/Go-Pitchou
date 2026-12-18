@@ -19,6 +19,16 @@
             </a>
             <nav aria-label="Navigation principale">
                 <a href="#catalogue" data-catalogue>Catalogue</a>
+                <a href="index.php?action=catalogue">Recherche</a>
+                <?php if (is_file(__DIR__ . '/../Controllers/MessageController.php')): ?>
+                    <a href="index.php?action=messages">Messages</a>
+                <?php endif; ?>
+                <?php if (is_file(__DIR__ . '/../Controllers/AvisController.php')): ?>
+                    <a href="index.php?action=avis">Avis</a>
+                <?php endif; ?>
+                <?php if (is_file(__DIR__ . '/../Controllers/CarteController.php')): ?>
+                    <a href="index.php?action=carte">Carte</a>
+                <?php endif; ?>
                 <a href="#proposer" class="accueil-bouton">Ajouter une activité</a>
                 <details class="accueil-compte">
                     <summary class="bouton-compte" aria-label="Menu du compte">
@@ -28,7 +38,11 @@
                     <?php if (is_file(__DIR__ . '/../../inscription.html')): ?>
                         <a href="inscription.html#form-title">S’inscrire</a>
                     <?php endif; ?>
+                        <?php if (isset($_SESSION['utilisateur_id'])): ?>
+                        <a href="index.php?action=compte">Mon compte</a>
+                    <?php else: ?>
                         <a href="index.php?action=connexion">Se connecter</a>
+                    <?php endif; ?>
                     </div>
                 </details>
             </nav>
@@ -155,7 +169,7 @@
                     <span style="--x: 27%; --y: 87%">4</span>
                 </div>
                 <p class="accueil-puce">Aperçu de la carte</p>
-                <a class="accueil-bouton" href="public/images/carte.webp">Ouvrir la carte</a>
+                <a class="accueil-bouton" href="<?= is_file(__DIR__ . '/../Controllers/CarteController.php') ? 'index.php?action=carte' : 'public/images/carte.webp' ?>">Ouvrir la carte</a>
             </div>
 
             <div id="fonctionnement" class="accueil-fonctionnement">
