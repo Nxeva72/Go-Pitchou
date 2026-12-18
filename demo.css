@@ -147,3 +147,34 @@ a.button {
   background: #9b4a3c;
   color: var(--paper);
 }
+
+/* Messagerie de groupe (styles de Marie-Alexandrine dans messagerie.css) */
+.titre-messagerie {
+  margin-bottom: 1rem;
+  font-family: var(--display-font);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: -0.035em;
+}
+
+.discussion h2 a {
+  color: var(--ink);
+}
+
+.fil-vide {
+  color: var(--muted);
+}
+
+.contact {
+  text-decoration: none;
+}
+
+.groupe-date {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+.groupes a {
+  text-decoration: none;
+}

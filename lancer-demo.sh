@@ -11,6 +11,7 @@ if [ "$1" = "--installer" ]; then
   sudo mysql < database/donnees_test.sql
   sudo mysql < database/demo_comptes.sql
   sudo mysql < database/demo_activites.sql
+  sudo mysql < database/messagerie.sql
 fi
 
 # Mot de passe de la base : généré à chaque lancement, jamais écrit dans le code

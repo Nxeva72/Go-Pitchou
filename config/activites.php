@@ -198,6 +198,7 @@ function afficherMenuCompte(): void
           <div class="account-menu-links">
             <?php if ($connecte): ?>
               <a href="compte.php">Mon compte (<?= e($_SESSION['nom_utilisateur']) ?>)</a>
+              <a href="messagerie.php">Mes discussions</a>
               <form action="deconnexion.php" method="post">
                 <input type="hidden" name="jeton" value="<?= e(jeton()) ?>">
                 <button type="submit">Se déconnecter</button>

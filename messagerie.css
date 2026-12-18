@@ -1,0 +1,79 @@
+.messagerie { /* page en colonnes */
+  display: grid; /* grille */
+  grid-template-columns: 16rem minmax(0, 1fr); /* liste étroite, discussion large */
+  gap: 1.5rem; /* espace */
+  margin-block: 1rem 2rem; /* marges haut et bas */
+} /* fin */
+.groupes { /* liste des groupes */
+  display: flex; /* boîte flexible */
+  flex-direction: column; /* en colonne */
+  gap: .5rem; /* espace */
+} /* fin */
+.groupes a { /* un groupe */
+  padding: .8rem 1rem; /* marge intérieure */
+  border-radius: 1rem; /* coins arrondis */
+  background: var(--lime); /* vert clair */
+  color: var(--ink); /* texte foncé */
+} /* fin */
+.groupes a[aria-current] { /* groupe ouvert */
+  background: var(--brown); /* marron */
+  color: var(--paper); /* texte clair */
+} /* fin */
+.discussion { /* panneau de discussion */
+  padding: 1.25rem; /* marge intérieure */
+  border-radius: var(--card-radius); /* arrondi du site */
+  background: var(--paper); /* ivoire */
+} /* fin */
+#fil { /* liste des messages */
+  display: flex; /* boîte flexible */
+  flex-direction: column; /* en colonne */
+  gap: .75rem; /* espace */
+  height: 26rem; /* hauteur fixe */
+  overflow-y: auto; /* barre de défilement */
+  margin-block: 1rem; /* marges */
+} /* fin */
+.bulle { /* message reçu */
+  align-self: flex-start; /* à gauche */
+  max-width: 80%; /* largeur maximale */
+  padding: .7rem 1rem; /* marge intérieure */
+  border-radius: 1.2rem; /* arrondi */
+  background: var(--sand); /* beige */
+  overflow-wrap: anywhere; /* coupe les mots trop longs */
+} /* fin */
+.bulle.mienne { /* mon message */
+  align-self: flex-end; /* à droite */
+  background: var(--lime); /* vert clair */
+} /* fin */
+.bulle p { /* texte */
+  margin-block: .25rem; /* petites marges */
+} /* fin */
+.bulle small { /* date et lecture */
+  display: block; /* une ligne chacun */
+  color: var(--muted); /* discret */
+} /* fin */
+.discussion textarea { /* zones de saisie */
+  width: 100%; /* toute la largeur */
+  box-sizing: border-box; /* bordure comprise */
+  padding: .7rem; /* marge intérieure */
+  border: 1px solid var(--line); /* bordure */
+  border-radius: 1rem; /* arrondi */
+  font: inherit; /* police du site */
+} /* fin */
+.discussion button, .contact { /* boutons */
+  display: inline-block; /* bloc dans la ligne */
+  padding: .4rem 1rem; /* marge intérieure */
+  border: 1px solid var(--brown); /* bordure */
+  border-radius: 2rem; /* forme de pilule */
+  background: var(--paper); /* fond clair */
+  color: var(--ink); /* texte */
+  cursor: pointer; /* main au survol */
+} /* fin */
+.envoi button { /* bouton envoyer */
+  background: var(--brown); /* marron */
+  color: var(--paper); /* texte clair */
+} /* fin */
+@media (max-width: 45rem) { /* téléphone */
+  .messagerie { /* page */
+    grid-template-columns: minmax(0, 1fr); /* une seule colonne */
+  } /* fin */
+} /* fin de la règle téléphone */

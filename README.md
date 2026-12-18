@@ -40,6 +40,10 @@ Comptes de test : `yegor@example.fr`, `lola@example.fr`, `tristan@example.fr`, m
    (un participant peut changer de profil sur cette page). L'activité apparaît tout de suite dans le catalogue.
    Dans Mon compte, « Activités que j'organise » montre qui s'est inscrit ; l'organisateur peut supprimer son activité.
 
+6. **Messagerie de groupe** (Marie-Alexandrine) : menu du compte → « Mes discussions », ou « Discuter avec le groupe »
+   sur la page d'une activité. Une discussion par activité, réservée à l'organisateur et aux inscrits ;
+   envoyer, modifier ou supprimer ses messages, signaler ceux des autres, « Lu par », actualisation toutes les 5 secondes.
+
 Attention : un même navigateur garde **une seule session** pour tous ses onglets. Pour tester deux comptes
 en même temps, ouvrir le deuxième dans une fenêtre de navigation privée.
 
@@ -59,6 +63,8 @@ en même temps, ouvrir le deuxième dans une fenêtre de navigation privée.
 | `inscription.php` | Inscription (page de Sidoine, enregistrée en base) |
 | `compte.php`, `deconnexion.php` | Page Mon compte (avec « Mes activités ») et déconnexion |
 | `recherche-evenements.php`, `detail-evenement.php` | Catalogue et détail de Lola, lus dans la base |
+| `messagerie.php`, `app/Models/Message.php`, `messagerie.css`, `messagerie.js` | Messagerie de groupe de Marie-Alexandrine (modèle, CSS et JS de sa branche) |
+| `database/messagerie.sql` | Tables de lecture et de signalement des messages + 3 messages de démo |
 | `creer-activite.php` | Formulaire « Proposer une activité » (organisateurs) |
 | `participer.php` | Inscription / désinscription à une activité (règles vérifiées côté serveur) |
 | `config/activites.php`, `inclus/` | Requêtes sur les activités, affichage, icônes, pied de page |

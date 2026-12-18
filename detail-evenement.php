@@ -168,6 +168,10 @@ if ($activite === false) {
                 </form>
               <?php endif; ?>
 
+              <?php if ($activite['est_inscrit'] || (int) $activite['id_organisateur'] === (int) ($_SESSION['utilisateur_id'] ?? 0)): ?>
+                <p class="detail-actions"><a class="button button--green" href="messagerie.php?groupe=<?= (int) $activite['id_activite'] ?>">Discuter avec le groupe</a></p>
+              <?php endif; ?>
+
               <h3 class="participants-titre">Inscrits (<?= count($participants) ?>)</h3>
               <?php if ($participants === []): ?>
                 <p>Personne pour l’instant : sois le premier !</p>
