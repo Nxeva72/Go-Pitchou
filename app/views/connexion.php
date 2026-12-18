@@ -51,7 +51,7 @@
 
             <p class="inscription">
                 Pas encore de compte ?
-                <button class="lien" type="button" disabled>Créer un compte</button>
+                <a class="lien" href="inscription.html#form-title">Créer un compte</a>
             </p>
         </section>
     </main>

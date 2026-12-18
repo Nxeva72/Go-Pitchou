@@ -1,0 +1,265 @@
+.detail-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.detail-header {
+  padding-block: 1rem;
+  border-radius: 0 0 1.75rem 1.75rem;
+}
+
+.detail-header .brand {
+  text-decoration: none;
+}
+
+.detail-main {
+  width: min(90%, 70rem);
+  flex: 1;
+  padding-block: 1.75rem 4rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.back-link .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 34%);
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--paper);
+}
+
+.detail-heading {
+  align-self: center;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.detail-heading h1,
+#event-not-found h1 {
+  font-family: var(--display-font);
+  font-size: clamp(1.875rem, 4vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.detail-heading p {
+  margin-top: 0.875rem;
+  color: var(--muted);
+}
+
+.detail-heading strong {
+  color: var(--ink);
+}
+
+.detail-hero-visual {
+  display: grid;
+  min-height: 13.5rem;
+  place-items: center;
+}
+
+.detail-hero-visual .event-icon {
+  width: clamp(4.5rem, 10vw, 7rem);
+  height: auto;
+  stroke-width: 1.9;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas: "story info";
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.detail-info {
+  grid-area: info;
+}
+
+.detail-story {
+  grid-area: story;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.detail-panel {
+  padding: clamp(1.125rem, 3vw, 1.75rem);
+  border-radius: var(--card-radius);
+  background: var(--paper);
+}
+
+.detail-panel h2,
+.rating legend {
+  padding: 0;
+  font-family: var(--display-font);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.detail-panel > p {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.detail-description {
+  max-width: 60ch;
+  line-height: 1.65;
+}
+
+.detail-facts {
+  margin: 0.75rem 0 0;
+}
+
+.detail-fact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 0.75rem;
+  padding-block: 0.625rem;
+}
+
+.detail-fact + .detail-fact {
+  border-top: 1px solid var(--sand);
+}
+
+.detail-fact:last-child {
+  padding-bottom: 0;
+}
+
+.detail-fact dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.detail-fact dt .icon {
+  width: 2rem;
+  height: 2rem;
+  padding: 0.375rem;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--lime);
+}
+
+.detail-fact dd {
+  margin: 0;
+  padding-top: 0.25rem;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.price-badge {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--lime);
+}
+
+.rating {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rating-stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  width: fit-content;
+  margin-top: 0.75rem;
+}
+
+.rating-star {
+  position: relative;
+  cursor: pointer;
+}
+
+.rating-star-shape {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--sand);
+  border-radius: 0.625rem;
+}
+
+.rating-star:has(input:checked) .rating-star-shape,
+.rating-star:has(~ .rating-star input:checked) .rating-star-shape,
+.rating-star:hover .rating-star-shape {
+  background: var(--lime);
+}
+
+.rating-star:has(input:checked) .icon,
+.rating-star:has(~ .rating-star input:checked) .icon {
+  fill: var(--green);
+}
+
+.rating-star input:focus-visible ~ .rating-star-shape {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.rating-submit {
+  margin-top: 0.75rem;
+  cursor: pointer;
+}
+
+.rating-submit:disabled {
+  color: var(--muted);
+  background: var(--sand);
+  cursor: default;
+}
+
+.rating-status {
+  min-height: 1.5em;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 50rem) {
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "info" "story";
+  }
+}
+
+@media (max-width: 36rem) {
+  .detail-main {
+    padding-block: 1.25rem 3rem;
+  }
+
+  .detail-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-hero-visual {
+    grid-row: 1;
+    min-height: 7rem;
+  }
+
+  .detail-grid,
+  .detail-story {
+    gap: 1rem;
+  }
+
+  .detail-grid {
+    margin-top: 1rem;
+  }
+}

@@ -1,0 +1,660 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DynaPuff:wght@700&display=swap");
+
+.page-accueil {
+    --titre-accueil: "DynaPuff", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+    --sable-accueil: #ebdfc0;
+    --rose-accueil: #e7d6c4;
+    font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.accueil-largeur {
+    width: min(86%, 75rem);
+    margin-inline: auto;
+}
+
+.page-accueil h1,
+.page-accueil h2,
+.page-accueil h3,
+.page-accueil .marque,
+.accueil-date strong,
+.accueil-pied strong {
+    font-family: var(--titre-accueil);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.15;
+}
+
+.page-accueil button:not(:disabled) {
+    cursor: pointer;
+}
+
+.accueil-entete {
+    background: var(--sauge);
+    border-radius: 0 0 3rem 3rem;
+}
+
+.accueil-navigation {
+    display: flex;
+    min-height: 5.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.accueil-navigation .marque {
+    font-size: 1.5rem;
+}
+
+.accueil-navigation .marque img {
+    border: 2px solid var(--ivoire);
+    border-radius: .75rem;
+    object-fit: cover;
+}
+
+.accueil-navigation nav {
+    position: relative;
+    gap: clamp(.75rem, 2vw, 1.75rem);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.accueil-bouton {
+    display: inline-flex;
+    min-height: 3rem;
+    justify-content: center;
+    align-items: center;
+    padding: .65rem 1.4rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--marron);
+    color: var(--ivoire);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.accueil-bouton:hover {
+    background: var(--texte);
+    text-decoration: none;
+}
+
+.accueil-bouton--vert {
+    background: var(--vert);
+    color: var(--texte);
+}
+
+.accueil-bouton--vert:hover {
+    background: var(--sauge);
+}
+
+.accueil-compte summary {
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: 50%;
+    color: var(--texte);
+    list-style: none;
+    cursor: pointer;
+}
+
+.accueil-compte summary::-webkit-details-marker {
+    display: none;
+}
+
+.accueil-compte .symbole-profil {
+    transform: scale(1.2);
+}
+
+.accueil-compte summary:focus-visible,
+#titre-catalogue:focus-visible {
+    outline: 3px solid #65782b;
+    outline-offset: 3px;
+}
+
+.accueil-compte-liens {
+    position: absolute;
+    z-index: 4;
+    inset-block-start: calc(100% + .5rem);
+    inset-inline-end: 0;
+    min-width: 10rem;
+    padding: .375rem;
+    border: 1px solid var(--bordure);
+    border-radius: .875rem;
+    background: var(--ivoire);
+    box-shadow: 0 .5rem 1.25rem rgb(57 45 38 / 16%);
+}
+
+.accueil-compte-liens a {
+    display: block;
+    padding: .65rem .85rem;
+    border-radius: .625rem;
+}
+
+.accueil-compte-liens a:hover,
+.accueil-compte-liens a:focus-visible {
+    background: var(--sauge);
+}
+
+.accueil-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(2rem, 7vw, 6rem);
+    align-items: center;
+    padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 7vw, 6rem);
+}
+
+.accueil-puce {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    padding: .4rem .95rem;
+    border-radius: 999px;
+    background: var(--ivoire);
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+.accueil-hero h1 {
+    margin-top: 1.5rem;
+    font-size: clamp(2.2rem, 4.65vw, 4.45rem);
+    line-height: 1.11;
+}
+
+.accueil-intro {
+    max-width: 53ch;
+    margin-top: 1.3rem;
+    font-size: 1.075rem;
+    line-height: 1.55;
+}
+
+.accueil-recherche {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .35rem;
+    margin-top: 1.55rem;
+    padding: .45rem;
+    border-radius: 2.5rem;
+    background: var(--ivoire);
+    box-shadow: 0 .75rem 1.5rem rgb(57 45 38 / 17%);
+}
+
+.accueil-champ {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: .65rem;
+    padding-inline: .85rem;
+}
+
+.accueil-champ + .accueil-champ {
+    border-inline-start: 1px solid var(--bordure);
+}
+
+.accueil-champ input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--texte);
+}
+
+.accueil-icone-recherche,
+.accueil-icone-lieu {
+    position: relative;
+    width: .9rem;
+    height: .9rem;
+    flex: none;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+.accueil-icone-recherche::after {
+    position: absolute;
+    right: -.25rem;
+    bottom: -.14rem;
+    width: .4rem;
+    height: 2px;
+    background: currentColor;
+    content: "";
+    transform: rotate(45deg);
+}
+
+.accueil-icone-lieu {
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+}
+
+.accueil-icone-lieu::after {
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+}
+
+.accueil-mascotte {
+    position: relative;
+    display: grid;
+    width: min(100%, 24rem);
+    aspect-ratio: 1.05;
+    justify-self: center;
+    place-items: center;
+    border-radius: 55% 47% 50% 48%;
+    background: var(--vert);
+}
+
+.accueil-mascotte > img {
+    display: block;
+    width: 75%;
+    height: auto;
+    aspect-ratio: 1;
+    border: .8rem solid var(--ivoire);
+    border-radius: 1.85rem;
+    box-shadow: 0 1.1rem 2rem rgb(57 45 38 / 17%);
+    object-fit: cover;
+    transform: rotate(6deg);
+}
+
+.accueil-mascotte-activite {
+    position: absolute;
+    inset-block-end: 7%;
+    inset-inline-start: -4%;
+    display: grid;
+    padding: .65rem .95rem;
+    border-radius: 1.15rem;
+    background: var(--ivoire);
+    box-shadow: 0 .65rem 1.2rem rgb(57 45 38 / 12%);
+    font-size: .875rem;
+}
+
+.accueil-mascotte-activite span {
+    color: var(--marron);
+    font-size: .8rem;
+}
+
+.accueil-contenu {
+    padding-block: clamp(2.75rem, 5vw, 5rem);
+}
+
+.accueil-section,
+.accueil-proposition {
+    scroll-margin-top: 1rem;
+}
+
+.accueil-section-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .6rem 1.5rem;
+}
+
+.page-accueil h2 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+.accueil-section-entete a {
+    font-weight: 700;
+}
+
+.accueil-exemples,
+.accueil-resultat {
+    margin-top: .5rem;
+    color: var(--marron);
+    font-size: .875rem;
+}
+
+.accueil-grille {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.85rem, 2.1vw, 1.5rem);
+    margin: 1.35rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.accueil-activite {
+    --fond-activite: var(--sauge);
+    min-width: 0;
+}
+
+.accueil-activite--sport {
+    --fond-activite: var(--vert);
+}
+
+.accueil-activite--cuisine,
+.accueil-activite--lecture {
+    --fond-activite: var(--rose-accueil);
+}
+
+.accueil-activite--arts {
+    --fond-activite: var(--sable-accueil);
+}
+
+.accueil-activite-visuel {
+    position: relative;
+    display: grid;
+    min-height: clamp(9rem, 15vw, 12.5rem);
+    place-items: center;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: var(--fond-activite);
+}
+
+.accueil-activite-visuel img {
+    width: clamp(2.75rem, 5vw, 4rem);
+    height: auto;
+    filter: grayscale(1) contrast(2.6) brightness(1.4);
+    mix-blend-mode: multiply;
+}
+
+.accueil-date,
+.accueil-favori,
+.accueil-places {
+    position: absolute;
+    background: var(--ivoire);
+    color: var(--texte);
+}
+
+.accueil-date {
+    top: .7rem;
+    left: .7rem;
+    display: grid;
+    min-width: 3.25rem;
+    padding: .35rem .4rem;
+    border-radius: .65rem;
+    text-align: center;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.accueil-date strong {
+    font-size: 1.25rem;
+}
+
+.accueil-favori {
+    top: .7rem;
+    right: .7rem;
+    display: grid;
+    width: 2.55rem;
+    height: 2.55rem;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 1.55rem;
+    line-height: 1;
+}
+
+.accueil-places {
+    bottom: .7rem;
+    left: .7rem;
+    max-width: calc(100% - 1.4rem);
+    padding: .22rem .65rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.accueil-places--complet {
+    background: var(--marron);
+    color: var(--ivoire);
+}
+
+.accueil-activite h3 {
+    margin: .85rem 0 .28rem;
+    font-size: clamp(1rem, 1.55vw, 1.22rem);
+}
+
+.accueil-activite p {
+    color: var(--marron);
+    font-size: .875rem;
+}
+
+.accueil-decouverte {
+    display: grid;
+    grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2rem);
+    align-items: stretch;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.accueil-carte {
+    position: relative;
+    display: flex;
+    min-height: 21rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 1rem;
+    border-radius: 1.65rem;
+    background: #edf0d9;
+}
+
+.accueil-carte-dessin {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 18% 18%, var(--sauge) 0 19%, transparent 19.4%),
+        radial-gradient(ellipse at 80% 101%, var(--sauge) 0 18%, transparent 18.4%);
+}
+
+.accueil-carte-dessin::before,
+.accueil-carte-dessin::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+}
+
+.accueil-carte-dessin::before {
+    background: #b6cbd2;
+    clip-path: polygon(0 43%, 10% 40%, 21% 41%, 35% 48%, 48% 50%, 61% 45%, 73% 37%, 84% 35%, 94% 39%, 100% 44%, 100% 58%, 94% 53%, 84% 49%, 73% 51%, 61% 59%, 48% 64%, 35% 62%, 21% 55%, 10% 54%, 0 57%);
+}
+
+.accueil-carte-dessin::after {
+    background:
+        linear-gradient(85deg, transparent 18%, var(--ivoire) 18.1% 19.5%, transparent 19.6%),
+        linear-gradient(88deg, transparent 53%, var(--ivoire) 53.1% 54.6%, transparent 54.7%),
+        linear-gradient(95deg, transparent 78%, var(--ivoire) 78.1% 79.5%, transparent 79.6%),
+        linear-gradient(177deg, transparent 17%, var(--ivoire) 17.1% 20.6%, transparent 20.7% 81%, var(--ivoire) 81.1% 84.6%, transparent 84.7%);
+}
+
+.accueil-carte-dessin span {
+    position: absolute;
+    z-index: 1;
+    left: var(--x);
+    top: var(--y);
+    display: grid;
+    width: 2.45rem;
+    height: 2.45rem;
+    place-items: center;
+    border: .2rem solid var(--ivoire);
+    border-radius: 50%;
+    background: var(--marron);
+    color: var(--ivoire);
+    font-weight: 700;
+    transform: translate(-50%, -50%);
+}
+
+.accueil-carte > .accueil-puce,
+.accueil-carte > .accueil-bouton {
+    position: relative;
+    z-index: 2;
+}
+
+.accueil-carte > .accueil-bouton {
+    align-self: flex-end;
+}
+
+.accueil-fonctionnement {
+    align-self: center;
+}
+
+.accueil-fonctionnement h2 {
+    font-size: clamp(1.55rem, 2.6vw, 1.85rem);
+}
+
+.accueil-etapes {
+    display: grid;
+    gap: .8rem;
+    margin: 1.15rem 0 0;
+    padding: 0;
+    counter-reset: etape;
+    list-style: none;
+}
+
+.accueil-etapes li {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .9rem 1rem;
+    border-radius: 1.1rem;
+    background: var(--ivoire);
+    counter-increment: etape;
+}
+
+.accueil-etapes li::before {
+    display: grid;
+    width: 2.1rem;
+    height: 2.1rem;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--vert);
+    content: counter(etape);
+    font-weight: 700;
+}
+
+.accueil-etapes p {
+    margin-top: .12rem;
+    color: var(--marron);
+    font-size: .875rem;
+}
+
+.accueil-proposition {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: 1.75rem;
+    background: var(--marron);
+    color: var(--ivoire);
+}
+
+.accueil-proposition p {
+    margin-top: .45rem;
+}
+
+.accueil-pied {
+    margin-top: auto;
+    padding-block: 1.65rem;
+    border-top: 1px solid var(--bordure);
+}
+
+.accueil-pied .accueil-largeur {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem 1.35rem;
+}
+
+.accueil-pied nav a {
+    text-decoration: underline;
+}
+
+@media (max-width: 56rem) {
+    .accueil-hero {
+        gap: 1.75rem;
+    }
+
+    .accueil-recherche .accueil-bouton {
+        padding-inline: .9rem;
+    }
+
+    .accueil-grille {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .accueil-decouverte {
+        grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 43rem) {
+    .accueil-largeur {
+        width: calc(100% - 2rem);
+    }
+
+    .accueil-navigation {
+        min-height: auto;
+        flex-wrap: wrap;
+        padding-block: 1rem;
+    }
+
+    .accueil-navigation nav {
+        flex-wrap: wrap;
+        font-size: .875rem;
+    }
+
+    .accueil-navigation nav .accueil-bouton {
+        padding-inline: .75rem;
+    }
+
+    .accueil-entete {
+        border-radius: 0 0 1.75rem 1.75rem;
+    }
+
+    .accueil-hero,
+    .accueil-decouverte {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .accueil-hero {
+        padding-block: 1.85rem 3rem;
+    }
+
+    .accueil-mascotte {
+        width: min(80%, 19rem);
+        margin-top: .65rem;
+    }
+
+    .accueil-mascotte-activite {
+        inset-inline-start: 0;
+    }
+
+    .accueil-carte {
+        min-height: 16rem;
+    }
+
+    .accueil-carte-dessin span:nth-child(3) {
+        top: 61%;
+    }
+}
+
+@media (max-width: 33rem) {
+    .accueil-recherche {
+        grid-template-columns: minmax(0, 1fr);
+        border-radius: 1.4rem;
+    }
+
+    .accueil-champ {
+        min-height: 2.5rem;
+    }
+
+    .accueil-champ + .accueil-champ {
+        border-inline-start: 0;
+        border-top: 1px solid var(--sable-accueil);
+    }
+}
+
+@media (max-width: 23rem) {
+    .accueil-grille {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
