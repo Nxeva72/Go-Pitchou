@@ -1,32 +1,48 @@
 <?php
-session_start();
-require_once __DIR__ . '/config/database.php';
+/*
+ * Page de connexion (Tristan) : vérifie l'e-mail et le mot de passe dans la table utilisateurs.
+ * Sécurité : requête préparée (pas d'injection SQL), password_verify, jeton anti-CSRF,
+ * même message d'erreur si l'e-mail ou le mot de passe est faux, affichage échappé avec e().
+ */
+require_once __DIR__ . '/config/securite.php';
+
+// Déjà connecté : on va directement sur la page du compte
+if (isset($_SESSION['utilisateur_id'])) {
+    header('Location: compte.php');
+    exit;
+}
 
 $erreur = '';
 $email = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim((string) ($_POST['email'] ?? ''));
-    $motDePasse = (string) ($_POST['password'] ?? '');
+    $email = champ('email', 254);
+    $motDePasse = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
 
-    // On cherche l'utilisateur par son e-mail (requête préparée : pas d'injection SQL)
-    $requete = connexionBase()->prepare(
-        'SELECT id, nom_utilisateur, mot_de_passe_hash FROM utilisateurs WHERE email = ?'
-    );
-    $requete->execute([$email]);
-    $utilisateur = $requete->fetch();
+    if (!jetonValide()) {
+        $erreur = 'La page a expiré, réessaie.';
+    } else {
+        try {
+            // On cherche l'utilisateur par son e-mail (requête préparée : pas d'injection SQL)
+            $requete = connexionBase()->prepare(
+                'SELECT id, nom_utilisateur, mot_de_passe_hash FROM utilisateurs WHERE email = ?'
+            );
+            $requete->execute([$email]);
+            $utilisateur = $requete->fetch();
+        } catch (PDOException $e) {
+            baseIndisponible($e);
+        }
 
-    // password_verify compare le mot de passe saisi avec le hash stocké en base
-    if ($utilisateur && password_verify($motDePasse, $utilisateur['mot_de_passe_hash'])) {
-        session_regenerate_id(true);
-        $_SESSION['utilisateur_id'] = $utilisateur['id'];
-        $_SESSION['nom_utilisateur'] = $utilisateur['nom_utilisateur'];
-        header('Location: recherche-evenements.html');
-        exit;
+        // password_verify compare le mot de passe saisi avec le hash stocké en base
+        if ($utilisateur && password_verify($motDePasse, $utilisateur['mot_de_passe_hash'])) {
+            connecter((int) $utilisateur['id'], $utilisateur['nom_utilisateur']);
+            header('Location: compte.php', true, 303);
+            exit;
+        }
+
+        // Même message dans les deux cas pour ne pas révéler si l'e-mail existe
+        $erreur = 'E-mail ou mot de passe incorrect.';
     }
-
-    // Même message dans les deux cas pour ne pas révéler si l'e-mail existe
-    $erreur = 'E-mail ou mot de passe incorrect.';
 }
 ?>
 <!doctype html>
@@ -35,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Connexion | Go Pitchou!</title>
+  <link rel="icon" type="image/png" href="logo.png">
   <link rel="stylesheet" href="connexion.css">
 </head>
 <body class="auth-page">
@@ -86,13 +103,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <p class="auth-subtitle">Content de te revoir ! Connecte-toi pour retrouver tes activités.</p>
 
       <form class="auth-form" action="connexion.php" method="post">
+        <input type="hidden" name="jeton" value="<?= e(jeton()) ?>">
         <?php if ($erreur !== ''): ?>
-          <p class="form-error" role="alert"><?= htmlspecialchars($erreur) ?></p>
+          <p class="form-error" role="alert"><?= e($erreur) ?></p>
         <?php endif; ?>
 
         <div class="form-field">
           <label for="email">Adresse e-mail</label>
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="lola.martin@exemple.fr" value="<?= htmlspecialchars($email) ?>" required>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="lola.martin@exemple.fr" value="<?= e($email) ?>" required>
         </div>
 
         <div class="form-field">
@@ -104,7 +122,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </form>
 
       <p class="auth-switch">
-        Pas encore de compte ? <a href="inscription.html">Créer un compte</a>
+        Pas encore de compte ? <a href="inscription.php">Créer un compte</a>
       </p>
     </section>
   </main>

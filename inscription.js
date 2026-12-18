@@ -50,14 +50,17 @@ function showFeedback(type, message) {
   feedback.hidden = false;
 }
 
+// Vérification avant l'envoi : si un champ est faux, on bloque l'envoi et on affiche les erreurs.
+// Si tout est bon, le formulaire part vers inscription.php, qui refait les mêmes vérifications
+// et enregistre le compte dans la base.
 form.addEventListener("submit", (event) => {
-  event.preventDefault();
   feedback.hidden = true;
 
   let isValid = true;
 
   const prenom = document.getElementById("prenom").value.trim();
   const nom = document.getElementById("nom").value.trim();
+  const pseudo = document.getElementById("pseudo").value.trim();
   const email = document.getElementById("email").value.trim();
   const ville = document.getElementById("ville").value.trim();
   const profil = document.getElementById("profil").value;
@@ -77,6 +80,13 @@ form.addEventListener("submit", (event) => {
     isValid = false;
   } else {
     clearFieldError("nom");
+  }
+
+  if (!/^[a-zA-Z0-9._-]{3,30}$/.test(pseudo)) {
+    setFieldError("pseudo", "De 3 à 30 caractères : lettres sans accents, chiffres, point, tiret ou tiret bas.");
+    isValid = false;
+  } else {
+    clearFieldError("pseudo");
   }
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -116,47 +126,7 @@ form.addEventListener("submit", (event) => {
   }
 
   if (!isValid) {
+    event.preventDefault();
     showFeedback("error", "Certains champs comportent des erreurs. Vérifie les informations saisies.");
-    return;
   }
-
-  const storageKey = "go-pitchou:users";
-  let users = [];
-  try {
-    users = JSON.parse(localStorage.getItem(storageKey) || "[]");
-  } catch {
-    users = [];
-  }
-
-  if (users.some((user) => user.email.toLowerCase() === email.toLowerCase())) {
-    setFieldError("email", "Cette adresse e-mail est déjà associée à un compte.");
-    showFeedback("error", "Un compte existe déjà avec cette adresse e-mail.");
-    return;
-  }
-
-  users.push({
-    id: Date.now(),
-    prenom,
-    nom,
-    email,
-    ville,
-    profil,
-    createdAt: new Date().toISOString()
-  });
-
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(users));
-  } catch {
-    // Certains navigateurs bloquent localStorage en ouverture locale
-  }
-
-  showFeedback(
-    "success",
-    "Bienvenue " + prenom + " ! Ton compte Go Pitchou! est prêt. Redirection vers le catalogue..."
-  );
-  form.reset();
-
-  setTimeout(() => {
-    window.location.href = "recherche-evenements.html";
-  }, 1800);
 });

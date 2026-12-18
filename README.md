@@ -1,3 +1,59 @@
+# Go Pitchou! – branche demo (réunion client du 18 décembre)
+
+Cette branche réunit pour la démonstration :
+
+- le design et les pages statiques de Lola (catalogue, détail d'un événement, inscription de groupe) ;
+- la **connexion dynamique** de Tristan (`connexion.php`) ;
+- l'**inscription dynamique** de Sidoine (`inscription.php`) : le compte est enregistré dans la base ;
+- la base de données de Yegor (`database/go_pitchou_complet.sql` et `donnees_test.sql`).
+
+## Lancer la démo (Ubuntu, PHP 8 + MariaDB)
+
+Première fois (crée la base, **efface** une base `go_pitchou_demo` existante) :
+
+```bash
+./lancer-demo.sh --installer
+```
+
+Les fois suivantes :
+
+```bash
+./lancer-demo.sh
+```
+
+Puis ouvrir http://localhost:8000 (la racine ouvre le catalogue).
+
+Comptes de test : `yegor@example.fr`, `lola@example.fr`, `tristan@example.fr`, mot de passe `DemoPitchou2026!`.
+
+## Parcours de la démo
+
+1. Catalogue → icône de compte → **Créer un compte** : le formulaire vérifie les champs (JavaScript puis PHP), refuse un e-mail ou un nom d'utilisateur déjà pris, puis enregistre le compte et connecte l'utilisateur.
+2. Page **Mon compte** : affiche les informations lues dans la base, bouton **Se déconnecter**.
+3. Icône de compte → **Connexion** : mauvais mot de passe refusé, bon mot de passe → Mon compte.
+
+## Sécurité
+
+- Requêtes SQL préparées partout (pas d'injection SQL).
+- Mots de passe hachés (`password_hash` / `password_verify`), jamais stockés en clair.
+- Jeton anti-CSRF sur les formulaires, cookie de session HttpOnly et SameSite.
+- Tout ce qui est réaffiché passe par `htmlspecialchars` (fonction `e()` de `config/securite.php`).
+- Le mot de passe de la base n'est pas dans le code : il est généré au lancement (`PITCHOU_DB_PASSWORD`).
+
+## Fichiers ajoutés pour la démo
+
+| Fichier | Rôle |
+|---|---|
+| `connexion.php` | Connexion (page de Tristan, sécurisée) |
+| `inscription.php` | Inscription (page de Sidoine, enregistrée en base) |
+| `compte.php`, `deconnexion.php` | Page Mon compte et déconnexion |
+| `config/securite.php` | Session, jeton anti-CSRF, échappement, page d'erreur si la base est inaccessible |
+| `database/demo_comptes.sql` | Colonnes prénom, nom, ville, profil dans `utilisateurs` |
+| `lancer-demo.sh` | Installation de la base et lancement du serveur |
+
+Le reste (recherche, détail, inscription de groupe) est encore statique.
+
+---
+
 # Go Pitchou!
 
 Plateforme web pour proposer et rejoindre des activités entre particuliers. Projet de groupe du module APP Informatique de l'ISEP (2026-2027).

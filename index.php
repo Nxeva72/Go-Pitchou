@@ -5,6 +5,12 @@
  * Toutes les pages passent par ce fichier : index.php?action=...
  */
 
+// Branche demo : la racine du site ouvre le catalogue au design de Lola
+if (!isset($_GET['action'])) {
+    header('Location: recherche-evenements.html');
+    exit;
+}
+
 session_start();
 
 require_once __DIR__ . '/app/Controllers/AccueilController.php';
