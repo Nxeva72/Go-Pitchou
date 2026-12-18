@@ -40,7 +40,7 @@
 
   <header class="site-header auth-header">
     <div class="page-width header-top">
-      <a class="brand" href="recherche-evenements.html">
+      <a class="brand" href="maquettes/accueil.html" aria-label="Go Pitchou, accueil">
         <img src="logo.png" alt="" width="48" height="48">
         <span>go pitchou!</span>
       </a>
@@ -48,9 +48,15 @@
       <nav class="site-nav" aria-label="Navigation principale">
         <a href="recherche-evenements.html#resultats">Catalogue</a>
         <a href="inscription.html">Compte individuel</a>
-        <button class="icon-button" type="button" aria-label="Mon profil" disabled>
-          <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>
-        </button>
+        <details class="account-menu">
+          <summary class="icon-button" aria-label="Menu du compte">
+            <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>
+          </summary>
+          <div class="account-menu-links">
+            <a href="#form-title">S’inscrire</a>
+            <a href="maquettes/connexion.html">Se connecter</a>
+          </div>
+        </details>
       </nav>
     </div>
   </header>

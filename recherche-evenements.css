@@ -114,6 +114,7 @@ select:disabled {
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.15;
+  text-decoration: none;
   white-space: nowrap;
 }
 
