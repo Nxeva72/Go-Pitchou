@@ -36,6 +36,12 @@ Comptes de test : `yegor@example.fr`, `lola@example.fr`, `tristan@example.fr`, m
    le pseudo apparaît dans « Inscrits » sur la page détail et l'activité dans « Mes activités » (Mon compte).
    « Foot à 5 entre voisins » est complet ; on ne peut pas s'inscrire à sa propre activité ni deux fois.
    Sans être connecté, « S'inscrire » mène à la connexion puis revient sur la page.
+5. **Ajouter une activité** : réservé aux profils « Organisateur » ou « Participant & organisateur »
+   (un participant peut changer de profil sur cette page). L'activité apparaît tout de suite dans le catalogue.
+   Dans Mon compte, « Activités que j'organise » montre qui s'est inscrit ; l'organisateur peut supprimer son activité.
+
+Attention : un même navigateur garde **une seule session** pour tous ses onglets. Pour tester deux comptes
+en même temps, ouvrir le deuxième dans une fenêtre de navigation privée.
 
 ## Sécurité
 
@@ -53,6 +59,7 @@ Comptes de test : `yegor@example.fr`, `lola@example.fr`, `tristan@example.fr`, m
 | `inscription.php` | Inscription (page de Sidoine, enregistrée en base) |
 | `compte.php`, `deconnexion.php` | Page Mon compte (avec « Mes activités ») et déconnexion |
 | `recherche-evenements.php`, `detail-evenement.php` | Catalogue et détail de Lola, lus dans la base |
+| `creer-activite.php` | Formulaire « Proposer une activité » (organisateurs) |
 | `participer.php` | Inscription / désinscription à une activité (règles vérifiées côté serveur) |
 | `config/activites.php`, `inclus/` | Requêtes sur les activités, affichage, icônes, pied de page |
 | `database/demo_activites.sql` | 6 activités à venir (textes de la maquette) |
@@ -61,7 +68,7 @@ Comptes de test : `yegor@example.fr`, `lola@example.fr`, `tristan@example.fr`, m
 | `database/demo_comptes.sql` | Colonnes prénom, nom, ville, profil dans `utilisateurs` |
 | `lancer-demo.sh` | Installation de la base et lancement du serveur |
 
-Encore statique : l'inscription de groupe, les favoris, la liste d'attente, « Ajouter une activité ».
+Encore statique : l'inscription de groupe, les favoris, la liste d'attente.
 
 ---
 

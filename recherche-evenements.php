@@ -46,7 +46,7 @@ $recherche = array_filter(['q' => $motCle, 'lieu' => $lieu, 'tri' => $tri === 'p
 
         <nav class="site-nav" aria-label="Navigation principale">
           <a href="recherche-evenements.php#resultats">Catalogue</a>
-          <button class="button" type="button" disabled>Ajouter une activité</button>
+          <a class="button" href="creer-activite.php">Ajouter une activité</a>
           <?php afficherMenuCompte(); ?>
         </nav>
       </div>

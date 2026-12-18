@@ -1,6 +1,6 @@
 <?php
 /*
- * Inscription / désinscription à une activité (bouton « S'inscrire » du catalogue, de la page détail et de Mon compte).
+ * Inscription / désinscription à une activité, et suppression par son organisateur (bouton « S'inscrire » du catalogue, de la page détail et de Mon compte).
  * Règles vérifiées ici, côté serveur : être connecté, activité publique et à venir, places restantes,
  * pas d'inscription à sa propre activité, une seule inscription par personne (clé UNIQUE de la table).
  */
@@ -61,6 +61,17 @@ try {
         $pdo->rollBack();
         revenir('recherche-evenements.php', 'erreur', 'Cette activité n’existe pas.');
     }
+    // L'organisateur peut supprimer son activité (les inscriptions sont supprimées avec : ON DELETE CASCADE)
+    if ($choix === 'supprimer') {
+        if ((int) $activite['id_organisateur'] !== $moi) {
+            $pdo->rollBack();
+            revenir($retour, 'erreur', 'Seul l’organisateur peut supprimer cette activité.');
+        }
+        $pdo->prepare('DELETE FROM activite WHERE id_activite = ? AND id_organisateur = ?')->execute([$idActivite, $moi]);
+        $pdo->commit();
+        revenir('compte.php', 'succes', 'L’activité « ' . $activite['titre'] . ' » a été supprimée.');
+    }
+
     if (!$activite['a_venir']) {
         $pdo->rollBack();
         revenir($retour, 'erreur', 'Cette activité a déjà eu lieu.');

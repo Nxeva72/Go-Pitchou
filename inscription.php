@@ -127,6 +127,7 @@ $invalide = fn (string $champ): string => isset($erreurs[$champ]) ? ' aria-inval
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="stylesheet" href="recherche-evenements.css">
   <link rel="stylesheet" href="inscription.css">
+  <link rel="stylesheet" href="demo.css">
   <script src="inscription.js" defer></script>
 </head>
 <body class="auth-page">
@@ -159,7 +160,7 @@ $invalide = fn (string $champ): string => isset($erreurs[$champ]) ? ' aria-inval
 
       <nav class="site-nav" aria-label="Navigation principale">
         <a href="recherche-evenements.php#resultats">Catalogue</a>
-        <button class="button" type="button" disabled>Ajouter une activité</button>
+        <a class="button" href="creer-activite.php">Ajouter une activité</a>
         <details class="account-menu">
           <summary class="icon-button" aria-label="Menu du compte">
             <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>

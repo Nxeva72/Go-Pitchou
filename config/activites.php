@@ -97,6 +97,20 @@ function activitesDe(PDO $pdo, int $idUtilisateur): array
     return $requete->fetchAll();
 }
 
+// Activités créées par l'utilisateur (page Mon compte), avec la liste de leurs inscrits
+function activitesOrganiseesPar(PDO $pdo, int $idUtilisateur): array
+{
+    $requete = $pdo->prepare(SELECT_ACTIVITE . ' WHERE a.id_organisateur = :moi ORDER BY a.date_debut');
+    $requete->execute(['utilisateur' => $idUtilisateur, 'moi' => $idUtilisateur]);
+    $activites = $requete->fetchAll();
+
+    foreach ($activites as $i => $activite) {
+        $activites[$i]['participants'] = listerParticipants($pdo, (int) $activite['id_activite']);
+    }
+
+    return $activites;
+}
+
 // ---------- Affichage ----------
 
 const JOURS = ['Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.'];

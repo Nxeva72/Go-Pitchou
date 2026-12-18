@@ -49,7 +49,7 @@ if ($activite === false) {
 
       <nav class="site-nav" aria-label="Navigation principale">
         <a href="recherche-evenements.php#resultats">Catalogue</a>
-        <button class="button" type="button" disabled>Ajouter une activité</button>
+        <a class="button" href="creer-activite.php">Ajouter une activité</a>
         <?php afficherMenuCompte(); ?>
       </nav>
     </div>
@@ -140,7 +140,9 @@ if ($activite === false) {
                 <p>Cette activité a déjà eu lieu.</p>
               <?php else: ?>
                 <p>
-                  <?php if ($activite['est_inscrit']): ?>
+                  <?php if ((int) $activite['id_organisateur'] === (int) ($_SESSION['utilisateur_id'] ?? 0)): ?>
+                    <strong>Tu organises cette activité.</strong>
+                  <?php elseif ($activite['est_inscrit']): ?>
                     <strong>Tu es inscrit à cette activité ✓</strong>
                   <?php elseif (!isset($_SESSION['utilisateur_id'])): ?>
                     Connecte-toi pour réserver ta place.
@@ -153,6 +155,17 @@ if ($activite === false) {
                 <div class="detail-actions">
                   <?php afficherBoutonParticipation($activite, 'detail'); ?>
                 </div>
+              <?php endif; ?>
+
+              <?php if ((int) $activite['id_organisateur'] === (int) ($_SESSION['utilisateur_id'] ?? 0)): ?>
+                <form class="detail-actions" action="participer.php" method="post"
+                      onsubmit="return confirm('Supprimer cette activité ? Les inscriptions seront aussi supprimées.');">
+                  <input type="hidden" name="jeton" value="<?= e(jeton()) ?>">
+                  <input type="hidden" name="id_activite" value="<?= (int) $activite['id_activite'] ?>">
+                  <input type="hidden" name="choix" value="supprimer">
+                  <input type="hidden" name="depuis" value="detail">
+                  <button class="button button--danger" type="submit">Supprimer l’activité</button>
+                </form>
               <?php endif; ?>
 
               <h3 class="participants-titre">Inscrits (<?= count($participants) ?>)</h3>

@@ -107,3 +107,43 @@
   font-size: 0.875rem;
   font-weight: 600;
 }
+
+/* « Ajouter une activité » est maintenant un lien qui a l'apparence d'un bouton */
+a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Formulaire « Proposer une activité » : un seul panneau centré */
+.compte-seul {
+  width: min(100%, 40rem);
+  margin-inline: auto;
+}
+
+.form-field textarea {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border: 2px solid var(--sand);
+  border-radius: 0.875rem;
+  background: #ffffff;
+  font: inherit;
+  resize: vertical;
+}
+
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--line);
+}
+
+.form-field select[aria-invalid="true"] {
+  border-color: var(--brown);
+  background-color: #fff8f3;
+}
+
+/* Bouton « Supprimer l'activité » de l'organisateur */
+.button--danger {
+  background: #9b4a3c;
+  color: var(--paper);
+}

@@ -16,3 +16,6 @@ UPDATE utilisateurs SET prenom = 'Yegor', ville = 'Villeneuve-la-Garenne' WHERE 
 UPDATE utilisateurs SET prenom = 'Lola', ville = 'Asnières-sur-Seine' WHERE nom_utilisateur = 'lola' AND prenom = '';
 UPDATE utilisateurs SET prenom = 'Tristan', ville = 'Colombes' WHERE nom_utilisateur = 'tristan' AND prenom = '';
 UPDATE utilisateurs SET prenom = 'Alex', ville = 'Gennevilliers' WHERE nom_utilisateur = 'alex' AND prenom = '';
+
+-- Les organisateurs des activités de démo ont un profil d'organisateur (ils peuvent créer des activités)
+UPDATE utilisateurs SET profil = 'les-deux' WHERE nom_utilisateur IN ('lola', 'tristan', 'alex', 'yegor');

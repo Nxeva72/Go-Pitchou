@@ -18,6 +18,7 @@ try {
     $requete->execute([(int) $_SESSION['utilisateur_id']]);
     $utilisateur = $requete->fetch();
     $mesActivites = $utilisateur ? activitesDe(connexionBase(), (int) $_SESSION['utilisateur_id']) : [];
+    $mesOrganisations = $utilisateur ? activitesOrganiseesPar(connexionBase(), (int) $_SESSION['utilisateur_id']) : [];
 } catch (PDOException $erreur) {
     baseIndisponible($erreur);
 }
@@ -53,7 +54,7 @@ $nomAffiche = $utilisateur['prenom'] !== '' ? $utilisateur['prenom'] : $utilisat
     .compte-infos div { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line, #e3dfc8); }
     .compte-infos dt { color: var(--muted); }
     .compte-infos dd { margin: 0; font-weight: 600; text-align: right; }
-    .compte-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .compte-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
     .compte-actions form { margin: 0; }
     .mes-activites { margin-top: 2rem; }
     .mes-activites h2 { font-size: 1.25rem; margin-bottom: 0.75rem; }
@@ -84,7 +85,7 @@ $nomAffiche = $utilisateur['prenom'] !== '' ? $utilisateur['prenom'] : $utilisat
 
       <nav class="site-nav" aria-label="Navigation principale">
         <a href="recherche-evenements.php#resultats">Catalogue</a>
-        <button class="button" type="button" disabled>Ajouter une activité</button>
+        <a class="button" href="creer-activite.php">Ajouter une activité</a>
         <a class="icon-button" href="compte.php" aria-label="Mon compte" aria-current="page">
           <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>
         </a>
@@ -140,6 +141,27 @@ $nomAffiche = $utilisateur['prenom'] !== '' ? $utilisateur['prenom'] : $utilisat
           </ul>
         <?php endif; ?>
       </section>
+
+      <?php if ($mesOrganisations !== [] || in_array($utilisateur['profil'], ['organisateur', 'les-deux'], true)): ?>
+        <section class="mes-activites" aria-labelledby="titre-organise">
+          <h2 id="titre-organise">Activités que j’organise (<?= count($mesOrganisations) ?>)</h2>
+          <?php if ($mesOrganisations === []): ?>
+            <p class="auth-subtitle">Tu n’as pas encore créé d’activité. <a href="creer-activite.php">Proposer une activité</a></p>
+          <?php else: ?>
+            <ul>
+              <?php foreach ($mesOrganisations as $a): ?>
+                <li>
+                  <div>
+                    <a href="detail-evenement.php?id=<?= (int) $a['id_activite'] ?>"><?= e($a['titre']) ?></a>
+                    <span><?= dateCourte($a['date_debut']) ?> · <?= heure($a['date_debut']) ?> · <?= count($a['participants']) ?>/<?= (int) $a['nb_places_max'] ?> inscrits</span>
+                    <span><?= $a['participants'] === [] ? 'Personne pour l’instant' : 'Inscrits : ' . e(implode(', ', $a['participants'])) ?></span>
+                  </div>
+                </li>
+              <?php endforeach; ?>
+            </ul>
+          <?php endif; ?>
+        </section>
+      <?php endif; ?>
 
       <div class="compte-actions">
         <a class="button button--green" href="recherche-evenements.php#resultats">Voir le catalogue</a>
