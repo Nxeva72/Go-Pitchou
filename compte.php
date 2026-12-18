@@ -3,7 +3,7 @@
  * Page « Mon compte » : montre que l'utilisateur est bien connecté (données lues dans la base).
  * On y arrive après la connexion ou après la création du compte.
  */
-require_once __DIR__ . '/config/securite.php';
+require_once __DIR__ . '/config/activites.php';
 
 if (!isset($_SESSION['utilisateur_id'])) {
     header('Location: connexion.php');
@@ -17,6 +17,7 @@ try {
     );
     $requete->execute([(int) $_SESSION['utilisateur_id']]);
     $utilisateur = $requete->fetch();
+    $mesActivites = $utilisateur ? activitesDe(connexionBase(), (int) $_SESSION['utilisateur_id']) : [];
 } catch (PDOException $erreur) {
     baseIndisponible($erreur);
 }
@@ -45,6 +46,7 @@ $nomAffiche = $utilisateur['prenom'] !== '' ? $utilisateur['prenom'] : $utilisat
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="stylesheet" href="recherche-evenements.css">
   <link rel="stylesheet" href="inscription.css">
+  <link rel="stylesheet" href="demo.css">
   <style>
     .compte-panel { width: min(100%, 34rem); margin-inline: auto; }
     .compte-infos { display: grid; gap: 0.75rem; margin-block: 1.5rem; }
@@ -53,6 +55,12 @@ $nomAffiche = $utilisateur['prenom'] !== '' ? $utilisateur['prenom'] : $utilisat
     .compte-infos dd { margin: 0; font-weight: 600; text-align: right; }
     .compte-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
     .compte-actions form { margin: 0; }
+    .mes-activites { margin-top: 2rem; }
+    .mes-activites h2 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+    .mes-activites ul { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+    .mes-activites li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.875rem 1rem; border-radius: 1rem; background: var(--background); }
+    .mes-activites li a { font-weight: 700; color: var(--ink); }
+    .mes-activites li span { display: block; color: var(--muted); font-size: 0.875rem; }
     .compte-actions .button { min-height: 3.25rem; padding-inline: 1.75rem; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
   </style>
 </head>
@@ -69,13 +77,13 @@ $nomAffiche = $utilisateur['prenom'] !== '' ? $utilisateur['prenom'] : $utilisat
 
   <header class="site-header auth-header">
     <div class="page-width header-top">
-      <a class="brand" href="recherche-evenements.html">
+      <a class="brand" href="recherche-evenements.php">
         <img src="logo.png" alt="" width="48" height="48">
         <span>go pitchou!</span>
       </a>
 
       <nav class="site-nav" aria-label="Navigation principale">
-        <a href="recherche-evenements.html#resultats">Catalogue</a>
+        <a href="recherche-evenements.php#resultats">Catalogue</a>
         <button class="button" type="button" disabled>Ajouter une activité</button>
         <a class="icon-button" href="compte.php" aria-label="Mon compte" aria-current="page">
           <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>
@@ -85,10 +93,12 @@ $nomAffiche = $utilisateur['prenom'] !== '' ? $utilisateur['prenom'] : $utilisat
   </header>
 
   <main class="page-width auth-main">
-    <a class="back-link" href="recherche-evenements.html#resultats">
+    <a class="back-link" href="recherche-evenements.php#resultats">
       <svg class="icon" aria-hidden="true"><use href="#icon-back"></use></svg>
       Retour au catalogue
     </a>
+
+    <?php afficherMessage(); ?>
 
     <section class="auth-panel compte-panel" aria-labelledby="titre-compte">
       <h1 id="titre-compte">Bonjour <?= e($nomAffiche) ?> !</h1>
@@ -110,8 +120,29 @@ $nomAffiche = $utilisateur['prenom'] !== '' ? $utilisateur['prenom'] : $utilisat
         <div><dt>Profil</dt><dd><?= e($profils[$utilisateur['profil']] ?? 'Participant') ?></dd></div>
       </dl>
 
+      <section class="mes-activites" aria-labelledby="titre-activites">
+        <h2 id="titre-activites">Mes activités (<?= count($mesActivites) ?>)</h2>
+        <?php if ($mesActivites === []): ?>
+          <p class="auth-subtitle">Tu n’es inscrit à aucune activité pour l’instant. Va voir le catalogue !</p>
+        <?php else: ?>
+          <ul>
+            <?php foreach ($mesActivites as $a): ?>
+              <li>
+                <div>
+                  <a href="detail-evenement.php?id=<?= (int) $a['id_activite'] ?>"><?= e($a['titre']) ?></a>
+                  <span><?= dateCourte($a['date_debut']) ?> · <?= heure($a['date_debut']) ?> · <?= e(villeSansCodePostal($a['ville'])) ?></span>
+                </div>
+                <?php if (strtotime($a['date_debut']) >= time()): ?>
+                  <?php afficherBoutonParticipation($a, 'compte'); ?>
+                <?php endif; ?>
+              </li>
+            <?php endforeach; ?>
+          </ul>
+        <?php endif; ?>
+      </section>
+
       <div class="compte-actions">
-        <a class="button button--green" href="recherche-evenements.html#resultats">Voir le catalogue</a>
+        <a class="button button--green" href="recherche-evenements.php#resultats">Voir le catalogue</a>
         <form action="deconnexion.php" method="post">
           <input type="hidden" name="jeton" value="<?= e(jeton()) ?>">
           <button class="button" type="submit">Se déconnecter</button>

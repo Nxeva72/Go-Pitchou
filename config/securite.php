@@ -68,7 +68,18 @@ function baseIndisponible(Throwable $erreur): never
         . (getenv('PITCHOU_DB_PASSWORD') === false
             ? '<p class="auth-subtitle">En local : la variable PITCHOU_DB_PASSWORD n’est pas définie dans ce terminal. Relance le serveur avec ./lancer-demo.sh.</p>'
             : '')
-        . '<p><a class="button" href="recherche-evenements.html">Retour au catalogue</a></p>'
+        . '<p><a class="button" href="recherche-evenements.php">Retour au catalogue</a></p>'
         . '</section></main></body></html>';
     exit;
+}
+
+// Message affiché une seule fois après une action (inscription à une activité, etc.)
+function afficherMessage(): void
+{
+    if (!isset($_SESSION['message'])) {
+        return;
+    }
+    [$type, $texte] = $_SESSION['message'];
+    unset($_SESSION['message']);
+    echo '<p class="message-flash message-flash--' . e($type) . '" role="status">' . e($texte) . '</p>';
 }

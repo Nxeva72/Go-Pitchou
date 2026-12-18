@@ -20,5 +20,5 @@ setcookie(session_name(), '', [
 ]);
 session_destroy();
 
-header('Location: recherche-evenements.html', true, 303);
+header('Location: recherche-evenements.php', true, 303);
 exit;

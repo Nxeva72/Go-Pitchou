@@ -36,7 +36,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // password_verify compare le mot de passe saisi avec le hash stocké en base
         if ($utilisateur && password_verify($motDePasse, $utilisateur['mot_de_passe_hash'])) {
             connecter((int) $utilisateur['id'], $utilisateur['nom_utilisateur']);
-            header('Location: compte.php', true, 303);
+            // Si on venait d'un bouton « S'inscrire », on y retourne (adresse fixée par participer.php)
+            $retour = $_SESSION['retour'] ?? 'compte.php';
+            unset($_SESSION['retour']);
+            header('Location: ' . $retour, true, 303);
             exit;
         }
 
@@ -75,13 +78,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <!-- En-tête : logo + navigation -->
   <header class="site-header auth-header">
     <div class="page-width header-top">
-      <a class="brand" href="recherche-evenements.html">
+      <a class="brand" href="recherche-evenements.php">
         <img src="logo.png" alt="logo" width="48" height="48">
         <span>go pitchou!</span>
       </a>
 
       <nav class="site-nav" aria-label="Navigation principale">
-        <a href="recherche-evenements.html#resultats">Catalogue</a>
+        <a href="recherche-evenements.php#resultats">Catalogue</a>
         
         <button class="icon-button" type="button" aria-label="Mon profil" disabled>
           <!-- <use> affiche l'icône "icon-profile" définie tout en haut -->
@@ -93,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <!-- Contenu principal -->
   <main class="page-width auth-main">
-    <a class="back-link" href="recherche-evenements.html#resultats">
+    <a class="back-link" href="recherche-evenements.php#resultats">
       <svg class="icon" aria-hidden="true"><use href="#icon-back"></use></svg>
       Retour au catalogue
     </a>
@@ -104,6 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <form class="auth-form" action="connexion.php" method="post">
         <input type="hidden" name="jeton" value="<?= e(jeton()) ?>">
+        <?php afficherMessage(); ?>
         <?php if ($erreur !== ''): ?>
           <p class="form-error" role="alert"><?= e($erreur) ?></p>
         <?php endif; ?>

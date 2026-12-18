@@ -214,6 +214,6 @@ form.addEventListener("submit", (event) => {
   updateSiretVisibility();
 
   setTimeout(() => {
-    window.location.href = "recherche-evenements.html";
+    window.location.href = "recherche-evenements.php";
   }, 1800);
 });

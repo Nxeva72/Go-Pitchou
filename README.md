@@ -2,7 +2,8 @@
 
 Cette branche réunit pour la démonstration :
 
-- le design et les pages statiques de Lola (catalogue, détail d'un événement, inscription de groupe) ;
+- le design de Lola : **catalogue** et **page détail** maintenant lus dans la base, avec une vraie recherche ;
+- l'**inscription aux activités** : bouton « S'inscrire » / « Se désinscrire » pour l'utilisateur connecté ;
 - la **connexion dynamique** de Tristan (`connexion.php`) ;
 - l'**inscription dynamique** de Sidoine (`inscription.php`) : le compte est enregistré dans la base ;
 - la base de données de Yegor (`database/go_pitchou_complet.sql` et `donnees_test.sql`).
@@ -27,9 +28,14 @@ Comptes de test : `yegor@example.fr`, `lola@example.fr`, `tristan@example.fr`, m
 
 ## Parcours de la démo
 
+0. Catalogue : taper un mot-clé (foot, cuisine…) ou un lieu (Gennevilliers, 92390, 92), trier par date ou par places.
 1. Catalogue → icône de compte → **Créer un compte** : le formulaire vérifie les champs (JavaScript puis PHP), refuse un e-mail ou un nom d'utilisateur déjà pris, puis enregistre le compte et connecte l'utilisateur.
 2. Page **Mon compte** : affiche les informations lues dans la base, bouton **Se déconnecter**.
 3. Icône de compte → **Connexion** : mauvais mot de passe refusé, bon mot de passe → Mon compte.
+4. Connecté, cliquer **S'inscrire** sur une activité : la place est réservée, les places restantes baissent,
+   le pseudo apparaît dans « Inscrits » sur la page détail et l'activité dans « Mes activités » (Mon compte).
+   « Foot à 5 entre voisins » est complet ; on ne peut pas s'inscrire à sa propre activité ni deux fois.
+   Sans être connecté, « S'inscrire » mène à la connexion puis revient sur la page.
 
 ## Sécurité
 
@@ -45,12 +51,17 @@ Comptes de test : `yegor@example.fr`, `lola@example.fr`, `tristan@example.fr`, m
 |---|---|
 | `connexion.php` | Connexion (page de Tristan, sécurisée) |
 | `inscription.php` | Inscription (page de Sidoine, enregistrée en base) |
-| `compte.php`, `deconnexion.php` | Page Mon compte et déconnexion |
+| `compte.php`, `deconnexion.php` | Page Mon compte (avec « Mes activités ») et déconnexion |
+| `recherche-evenements.php`, `detail-evenement.php` | Catalogue et détail de Lola, lus dans la base |
+| `participer.php` | Inscription / désinscription à une activité (règles vérifiées côté serveur) |
+| `config/activites.php`, `inclus/` | Requêtes sur les activités, affichage, icônes, pied de page |
+| `database/demo_activites.sql` | 6 activités à venir (textes de la maquette) |
+| `demo.css` | Styles ajoutés (messages, menu du compte, inscrits) |
 | `config/securite.php` | Session, jeton anti-CSRF, échappement, page d'erreur si la base est inaccessible |
 | `database/demo_comptes.sql` | Colonnes prénom, nom, ville, profil dans `utilisateurs` |
 | `lancer-demo.sh` | Installation de la base et lancement du serveur |
 
-Le reste (recherche, détail, inscription de groupe) est encore statique.
+Encore statique : l'inscription de groupe, les favoris, la liste d'attente, « Ajouter une activité ».
 
 ---
 
@@ -162,9 +173,9 @@ Cette branche est consacrée au développement des pages de recherche et de cons
 
 ### Structure des fichiers
 
-- `recherche-evenements.html` : page de recherche des activités.
+- `recherche-evenements.php` : page de recherche des activités.
 - `recherche-evenements.css` : design de la page de recherche.
-- `detail-evenement.html` : page détaillée d'un événement.
+- `detail-evenement.php` : page détaillée d'un événement.
 - `detail-evenement.css` : design de la fiche événement.
 - `detail-evenement.js` : affichage dynamique des informations et gestion des notes.
 
@@ -191,7 +202,7 @@ Cette branche est consacrée au développement des pages de recherche et de cons
 
 ### Lancement
 
-Ouvrir `recherche-evenements.html` dans un navigateur ou utiliser l'extension Live Server de VS Code.
+Ouvrir `recherche-evenements.php` dans un navigateur ou utiliser l'extension Live Server de VS Code.
 
 ### Remarque
 

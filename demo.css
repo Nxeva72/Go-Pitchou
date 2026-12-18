@@ -1,0 +1,109 @@
+/* Compléments au CSS de Lola pour les pages dynamiques (messages, inscription aux activités, menu du compte). */
+
+/* Bouton « Se déconnecter » du menu du compte : même apparence que les liens du menu */
+.account-menu-links form {
+  margin: 0;
+}
+
+.account-menu-links button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.account-menu-links button:hover,
+.account-menu-links button:focus-visible {
+  background: var(--lime);
+}
+
+.account-menu-links a {
+  white-space: nowrap;
+}
+
+/* Le bouton S'inscrire est dans un formulaire : il doit rester cliquable au-dessus du lien de la carte */
+.participer-form {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.button {
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+/* Message après une action (« Tu es inscrit », « Connecte-toi »…) */
+.message-flash {
+  margin-bottom: 1.5rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: 1rem;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.message-flash--erreur {
+  background: var(--peach);
+}
+
+.message-flash--info {
+  background: var(--sand);
+}
+
+/* Aucun résultat */
+.message-vide {
+  margin-top: 1.5rem;
+  padding: 2rem;
+  border-radius: var(--card-radius);
+  background: var(--paper);
+}
+
+.message-vide p {
+  margin-block: 0.5rem 1.25rem;
+  color: var(--muted);
+}
+
+.message-vide .button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Page détail : bloc « Participer » */
+.detail-actions {
+  margin-top: 1rem;
+}
+
+.participants-titre {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+}
+
+.participants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.participants li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--lime);
+  font-size: 0.875rem;
+  font-weight: 600;
+}

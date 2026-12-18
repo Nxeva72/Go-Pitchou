@@ -101,7 +101,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Le compte est créé : on connecte directement l'utilisateur
                 connecter((int) $pdo->lastInsertId(), $valeurs['pseudo']);
                 $_SESSION['bienvenue'] = 'Bienvenue ' . $valeurs['prenom'] . ' ! Ton compte Go Pitchou! est prêt.';
-                header('Location: compte.php', true, 303);
+                $retour = $_SESSION['retour'] ?? 'compte.php';
+                unset($_SESSION['retour']);
+                header('Location: ' . $retour, true, 303);
                 exit;
             }
         } catch (PDOException $erreur) {
@@ -150,13 +152,13 @@ $invalide = fn (string $champ): string => isset($erreurs[$champ]) ? ' aria-inval
 
   <header class="site-header auth-header">
     <div class="page-width header-top">
-      <a class="brand" href="recherche-evenements.html">
+      <a class="brand" href="recherche-evenements.php">
         <img src="logo.png" alt="" width="48" height="48">
         <span>go pitchou!</span>
       </a>
 
       <nav class="site-nav" aria-label="Navigation principale">
-        <a href="recherche-evenements.html#resultats">Catalogue</a>
+        <a href="recherche-evenements.php#resultats">Catalogue</a>
         <button class="button" type="button" disabled>Ajouter une activité</button>
         <details class="account-menu">
           <summary class="icon-button" aria-label="Menu du compte">
@@ -172,7 +174,7 @@ $invalide = fn (string $champ): string => isset($erreurs[$champ]) ? ' aria-inval
   </header>
 
   <main class="page-width auth-main">
-    <a class="back-link" href="recherche-evenements.html#resultats">
+    <a class="back-link" href="recherche-evenements.php#resultats">
       <svg class="icon" aria-hidden="true"><use href="#icon-back"></use></svg>
       Retour au catalogue
     </a>
