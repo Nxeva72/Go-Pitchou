@@ -34,12 +34,17 @@ function afficherDebutPage(string $titre, string $pageCourante, array $feuillesS
       </a>
 
       <nav class="site-nav" aria-label="Navigation principale">
-        <a href="index.php#resultats">Catalogue</a>
-        <?= $lien('Messages', 'index.php?action=messages', 'messages') /* lien vers la messagerie */ ?>
-
-        <?= $lien('Avis', 'index.php?action=avis', 'avis') ?>
-
-        <?= $lien('Carte', 'index.php?action=carte', 'carte') ?>
+        <a href="index.php?action=catalogue#resultats">Catalogue</a>
+        <?php if (is_file(__DIR__ . '/../../Controllers/MessageController.php')): ?>
+            <?= $lien('Messages', 'index.php?action=messages', 'messages') ?>
+        <?php endif; ?>
+        <?php if (is_file(__DIR__ . '/../../Controllers/AvisController.php')): ?>
+            <?= $lien('Avis', 'index.php?action=avis', 'avis') ?>
+        <?php endif; ?>
+        <?php if (is_file(__DIR__ . '/../../Controllers/CarteController.php')): ?>
+            <?= $lien('Carte', 'index.php?action=carte', 'carte') ?>
+        <?php endif; ?>
+        <a href="index.php?action=connexion">Connexion</a>
 
         <button class="button" type="button" disabled>Ajouter une activité</button>
         <?php afficherSelecteurCompte(); ?>
